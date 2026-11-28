@@ -128,7 +128,7 @@
 /* ek-bar animation (hover/select/entry) */
 .bm-on .bm-fig { animation: bmFade .45s ease both; }
 .bm-on .bm-hi path { animation: bmPop .45s cubic-bezier(.2, .8, .2, 1) both; }
-.bm-on .bm-depts li, .bm-on .bm-doc { animation: bmUp .45s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 60ms); }
+.bm-on .bm-depts li, .bm-on .bm-doc, .bm-on .bm-mdoc { animation: bmUp .45s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 60ms); }
 .bm-on .bm-lbl .dot { transition: fill .2s, transform .2s; }
 
 /* loop animation: shudhu screen e dekha gele */
@@ -150,8 +150,17 @@
   .bm-scroll { max-height: 540px; }
   .bm-dept { padding: 14px; gap: 12px; }
   .bm-ico { width: 46px; height: 46px; }
-  .bm-doc { grid-template-columns: 92px minmax(0, 1fr); gap: 14px; padding: 14px; }
-  .bm-doc-ph { width: 92px; height: 124px; }
+
+  /* phone: doctor card doctors.css (.dc-*) er design e */
+  .bm-docs { grid-template-columns: minmax(0, 306px); grid-auto-rows: max-content; justify-content: center; align-content: start; }
+  .bm .dc-card { height: auto; }
+  .bm-on .bm-mdoc { animation-fill-mode: backwards; }
+  .bm .dc-name a { text-decoration: none; }
+  .bm .dc-meta { list-style: none; padding-left: 0; padding-right: 0; padding-bottom: 0; }
+  .bm .dc-actions .btn { display: inline-flex; align-items: center; min-width: 0; border: 1px solid var(--blue); font-family: var(--font-head, inherit); font-weight: 700; text-decoration: none; }
+  .bm .dc-actions .bm-view { background: #fff; color: var(--blue); }
+  .bm .dc-actions .bm-book { background: var(--blue); color: #fff; }
+  .bm-skel { width: 100%; max-width: 306px; height: 440px; margin: 0 auto 16px; border-radius: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .bm *, .bm *::before, .bm *::after { animation: none !important; transition: none !important; }

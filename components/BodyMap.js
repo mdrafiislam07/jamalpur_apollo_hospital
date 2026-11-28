@@ -5,6 +5,7 @@ import Icon from './Icons';
 import { api } from '@/lib/api';
 import { cld } from '@/lib/img';
 import { buildBody } from '@/lib/bodyShapes';
+import '@/styles/doctors.css';
 import '@/styles/bodymap.css';
 
 // label: [side (l/r), label Y, dot X, dot Y, region]  -- SVG viewBox "0 14 420 584"
@@ -59,6 +60,14 @@ export default function BodyMap({ items = [], brand = '' }) {
   const [docs, setDocs] = useState(null);
   const [loading, setLoading] = useState(false);
   const [err, setErr] = useState('');
+  const [phone, setPhone] = useState(false); // phone e DoctorCard design, desktop e ager design
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 700px)');
+    const sync = () => setPhone(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
   const rid = useRef(0);
   const rootRef = useRef(null);
   const depRef = useRef(null);
@@ -238,6 +247,31 @@ export default function BodyMap({ items = [], brand = '' }) {
           <div className="bm-docs bm-scroll">
             {docs.map((d, i) => {
               const profile = `/doctors/${d._id}`;
+              const nameBn = d.nameBn || d.bnName; // DoctorCard.js e je field ache sheta rakho
+              if (phone) return (
+                <article className="dc-card bm-mdoc" key={d._id} style={{ '--i': i }}>
+                  <Link href={profile} className="dc-media" aria-label={`${d.name} - view profile`}>
+                    {d.photo ? <img src={cld(d.photo, 'w_600,h_440,c_fill,g_face,q_auto:best,f_auto')} alt={d.name} loading="lazy" /> : <span className="dc-ini">{initials(d.name)}</span>}
+                    <span className="dc-dept">{dept}</span>
+                    {d.fee > 0 && <span className="dc-fee">Fee ৳{d.fee}</span>}
+                  </Link>
+                  <div className="dc-body">
+                    <h4 className="dc-name"><Link href={profile}>{d.name}</Link></h4>
+                    {nameBn && <p className="dc-bn">{nameBn}</p>}
+                    {d.designation && <p className="dc-desig">{d.designation}</p>}
+                    {d.degrees && <p className="dc-deg">{d.degrees}</p>}
+                    <ul className="dc-meta">
+                      {d.experience && <li>{d.experience}</li>}
+                      {d.days?.length > 0 && <li><Icon name="calendar" size={14} />{daysText(d.days)}</li>}
+                      {d.startTime && <li><Icon name="clock" size={14} />{d.startTime} – {d.endTime}</li>}
+                    </ul>
+                    <div className="dc-actions">
+                      <Link href={profile} className="btn bm-view">View Profile</Link>
+                      <Link href={`/appointment?doctor=${d._id}`} className="btn bm-book">Book Now</Link>
+                    </div>
+                  </div>
+                </article>
+              );
               return (
                 <article className="bm-doc" key={d._id} style={{ '--i': i }}>
                   <Link href={profile} className="bm-doc-ph" aria-label={`${d.name} - view profile`}>
