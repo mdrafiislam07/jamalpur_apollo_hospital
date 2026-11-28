@@ -916,3 +916,24 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--blue);box-s
 .sx-ov .sx-row.doc{background:#fff;border-color:#e2e8f1;margin:6px 0;box-shadow:0 4px 12px rgba(23,73,168,.07)}
 .sx-ov .sx-row{padding:12px}
 .sx-ov .sx-gh{padding:16px 8px 8px}
+
+/* ================= QUICK BUTTONS: desktop/tablet design (phone e upore ja ache tai) ================= */
+@media (min-width:681px){
+  .quick{position:relative;isolation:isolate;padding:24px 0;background:linear-gradient(180deg,#2d6ae0 0%,#1f5fd6 100%)}
+  /* column onujayi halka-gaaro band */
+  .quick::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background:linear-gradient(90deg,transparent 25%,rgba(10,40,110,.24) 25% 50%,transparent 50% 75%,rgba(10,40,110,.24) 75%);
+    -webkit-mask-image:linear-gradient(180deg,#000,rgba(0,0,0,.35));mask-image:linear-gradient(180deg,#000,rgba(0,0,0,.35))}
+  .quick .quick-tile{position:relative;justify-content:center;align-self:center;justify-self:center;width:150px;height:104px;margin:0;padding:10px;gap:10px;border-radius:18px;font:600 .85rem/1.3 var(--font-head);box-shadow:0 8px 18px rgba(10,40,110,.22);
+    animation:quickIn .5s ease backwards;transition:transform .3s ease,box-shadow .3s ease,background-color .3s ease}
+  .quick .quick-tile:nth-child(2){animation-delay:.08s}
+  .quick .quick-tile:nth-child(3){animation-delay:.16s}
+  .quick .quick-tile:nth-child(4){animation-delay:.24s}
+  .quick .quick-tile svg{width:32px;height:32px;flex:none;transition:transform .3s ease}
+  .quick .quick-tile:hover,.quick .quick-tile:focus-visible{transform:translateY(-4px);box-shadow:0 14px 26px rgba(10,40,110,.34)}
+  .quick .quick-tile:hover svg,.quick .quick-tile:focus-visible svg{transform:scale(1.12)}
+  /* hover e card upore uthle niche cursor thakle jeno kaape na */
+  .quick .quick-tile::after{content:"";position:absolute;left:0;right:0;top:100%;height:6px}
+}
+@keyframes quickIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.quick .quick-tile,.quick .quick-tile svg{animation:none!important}}
