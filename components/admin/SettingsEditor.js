@@ -103,7 +103,7 @@ export default function SettingsEditor({ token }) {
       const H = f.home;
       const body = {
         siteName: f.siteName, logo: logo?.url || '', logoPublicId: logo?.publicId || '',
-        hotline: f.hotline || '', emergency: f.emergency || '', contacts: lines(f.contactsText),
+        hotline: f.hotline || '', emergency: f.emergency || '', whatsapp: (f.whatsapp || '').trim(), contacts: lines(f.contactsText),
         email: f.email || '', address: f.address || '',
         facebook: f.facebook || '', linkedin: f.linkedin || '', youtube: f.youtube || '', mapLink: f.mapLink || '', mapEmbed,
         heroHeading: f.heroHeading || '', heroLead: f.heroLead || '', brandsLabel: f.brandsLabel || '', brandChips: lines(f.chipsText),
@@ -158,6 +158,7 @@ export default function SettingsEditor({ token }) {
         <div className="cms-grid">
           <Field label="Hotline"><input value={f.hotline || ''} onChange={set('hotline')} inputMode="tel" /></Field>
           <Field label="Emergency number"><input value={f.emergency || ''} onChange={set('emergency')} inputMode="tel" placeholder="+880 1608-100008" /></Field>
+          <Field label="WhatsApp number" hint="Site er WhatsApp button e click korle user ei number e chat khulbe. Jemon: 01XXXXXXXXX ba +8801XXXXXXXXX. Khali rakhle button dekhabe na"><input value={f.whatsapp || ''} onChange={set('whatsapp')} inputMode="tel" placeholder="01XXXXXXXXX" /></Field>
           <Field label="Email"><input type="email" value={f.email || ''} onChange={set('email')} /></Field>
           <Field label="Google Map link" hint='Footer e map er niche "Open in Google Maps" link hishebe dekhabe. Google Maps > Share > Copy link'><input value={f.mapLink || ''} onChange={set('mapLink')} placeholder="https://maps.google.com/…" /></Field>
           <div className="full"><Field label="Footer map (embed link)" hint='Footer er map ta ei link theke ashe. Google Maps > Share > "Embed a map" tab > COPY HTML, tarpor puro code (<iframe …>) ekhane paste korun. Khali rakhle Address diye map dekhabe.'><input value={f.mapEmbed || ''} onChange={set('mapEmbed')} placeholder='<iframe src="https://www.google.com/maps/embed?pb=…"></iframe>  ba  https://www.google.com/maps/embed?pb=…' /></Field></div>

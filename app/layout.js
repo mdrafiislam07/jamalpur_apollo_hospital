@@ -2,6 +2,7 @@ import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import FloatingContact from '@/components/FloatingContact';
+import WhatsAppButton from '@/components/WhatsAppButton';
 import AuthProvider from '@/components/AuthProvider';
 import { getSettings } from '@/lib/content';
 
@@ -35,6 +36,7 @@ export default function RootLayout({ children }) {
           <main id="main">{children}</main>
           <Footer />
           <FloatingContact />
+          <WhatsAppButton />
         </AuthProvider>
       </body>
     </html>

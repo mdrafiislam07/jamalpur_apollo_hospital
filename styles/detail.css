@@ -1,0 +1,65 @@
+/* Page detail (images on the left, info on the right) + group card grid. Prefixes: dx- (detail), gx- (grid) */
+
+.dx-crumb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:22px;font-size:.92rem;color:var(--muted)}
+.dx-crumb a{color:var(--muted)}
+.dx-crumb a:hover{color:var(--blue)}
+.dx-crumb [aria-current]{color:var(--deep);font-weight:600}
+
+/* ---------- detail ---------- */
+.dx.container{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:44px;align-items:start;padding-top:26px;padding-bottom:72px}
+.dx-solo.container{grid-template-columns:minmax(0,860px);justify-content:center}
+
+.dx-media{position:sticky;top:150px;display:grid;gap:18px}
+.dx-media figure{margin:0}
+.dx-media img{display:block;width:auto;max-width:100%;height:auto;border-radius:16px;border:1px solid var(--line);box-shadow:var(--shadow);background:var(--tint)}
+@media (max-height:820px){.dx-media{position:static}}
+
+.dx-title{font-size:clamp(1.7rem,3vw,2.3rem);margin:0 0 .4em;padding-bottom:.35em;position:relative}
+.dx-title::after{content:"";position:absolute;left:0;bottom:0;width:56px;height:4px;border-radius:4px;background:var(--grad-pro,var(--blue))}
+.dx-sub{font-size:clamp(1.12rem,1.8vw,1.4rem);font-weight:700;color:var(--ink);margin:.2em 0 .8em}
+
+.dx-body{font-size:1.05rem;line-height:1.8;color:var(--ink)}
+.dx-body p{text-align:justify;text-justify:inter-word}
+.dx-body h2,.dx-body h3,.dx-body h4{margin:1.3em 0 .5em}
+.dx-body strong{color:var(--deep)}
+.dx-body ul{list-style:disc;padding-left:1.35em;margin:0 0 1em}
+.dx-body ol{list-style:decimal;padding-left:1.35em;margin:0 0 1em}
+.dx-body li{margin:.3em 0;padding-left:.2em}
+.dx-body li::marker{color:var(--blue)}
+.dx-body img{max-width:100%;height:auto;border-radius:12px}
+
+.dx-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.dx-pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:34px;padding-top:20px;border-top:1px solid var(--line)}
+.dx-pn a{font-weight:600;color:var(--teal-d)}
+.dx-pn a:hover{color:var(--blue)}
+
+@media (max-width:980px){
+  .dx.container{grid-template-columns:minmax(0,1fr);gap:24px;padding-top:18px;padding-bottom:48px}
+  .dx-media{position:static;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));align-items:start}
+}
+@media (max-width:680px){
+  .dx-crumb{padding-top:14px;font-size:.88rem}
+  .dx-media{grid-template-columns:minmax(0,1fr)}
+  .dx-body{font-size:1rem;line-height:1.75}
+  .dx-body p{text-align:left}          /* justified text leaves wide gaps on phones */
+  .dx-cta .btn{width:100%}
+  .dx-pn{flex-direction:column}
+}
+
+/* ---------- group card grid (/services, /about, /admission) ---------- */
+.gx.container{padding-top:18px;padding-bottom:72px}
+.gx-head{text-align:center;max-width:720px;margin:0 auto 30px}
+.gx-head h1{font-size:clamp(1.8rem,3.4vw,2.6rem);margin-bottom:.3em}
+.gx-head p{color:var(--muted);margin:0}
+.gx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.gx-grid li{margin:0;list-style:none}
+.gx-card{position:relative;display:block;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:var(--grad-pro,var(--blue));box-shadow:var(--shadow);color:#fff}
+.gx-card:hover{color:#fff;box-shadow:var(--shadow-lg)}
+.gx-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.gx-ph{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.35)}
+.gx-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,36,104,0) 40%,rgba(10,36,104,.82) 100%)}
+.gx-name{position:absolute;left:14px;right:56px;bottom:12px;font:700 .98rem/1.3 var(--font-head);text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.gx-go{position:absolute;right:12px;bottom:12px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.95);color:var(--blue)}
+.gx-card:hover .gx-go{background:var(--blue);color:#fff}
+@media (min-width:700px){.gx-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.gx-name{font-size:1.08rem;left:18px;bottom:16px}.gx-go{right:16px;bottom:14px}}
+@media (min-width:1020px){.gx-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}}

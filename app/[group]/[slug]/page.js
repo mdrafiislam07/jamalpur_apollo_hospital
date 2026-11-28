@@ -3,20 +3,21 @@ import { notFound } from 'next/navigation';
 import { getPage, getSettings, getList, ABOUT_SOURCES } from '@/lib/content';
 import { cld } from '@/lib/img';
 import AboutSection from '@/components/about/AboutSection';
+import PageDetail from '@/components/PageDetail';
 import '@/styles/cms.css';
 import '@/styles/page.css';
 
 export const revalidate = 60;
 export const dynamicParams = true;
-export function generateStaticParams() { return []; }   // page gulo prothom visit e render hoy, tarpor ISR cache
+export function generateStaticParams() { return []; }   // pages render on the first visit, then ISR caches them
 
 export async function generateMetadata({ params }) {
-  const { group, slug } = await params;            // Next 15+ e params Promise
+  const { group, slug } = await params;            // params is a Promise in Next 15+
   const r = await getPage(group, slug);
   return { title: r?.item?.title || 'Page' };
 }
 
-const T = 'c_fill,g_auto,q_auto,f_auto';           // banner sob shomoy 1920x560 (ratio ek)
+const T = 'c_fill,g_auto,q_auto,f_auto';           // banner is always 1920x560 (same ratio)
 
 export default async function InfoPage({ params }) {
   const { group, slug } = await params;
@@ -24,15 +25,19 @@ export default async function InfoPage({ params }) {
   if (!r?.item) notFound();
   const page = r.item;
 
-  // dynamic type (team / staff / faq / career / blogs) hole tar data ane
+  // dynamic types (team / staff / faq / career / blogs) load their own data
   const src = ABOUT_SOURCES[page.type];
   const dyn = Boolean(src);
   const items = dyn ? await getList(src) : [];
   const b = page.banner;
 
+  // Normal content pages (About 1-4, Services, Admission, custom): new layout - images on the left, info on the right
+  if (!dyn) return <PageDetail page={page} site={site} group={group} siblings={r.siblings || []} />;
+
+  // team / staff / faq / career / blogs: original layout (unchanged)
   return (
     <>
-      {/* banner: admin upload korle tobei dekhabe, na korle kichui na */}
+      {/* banner: shown only when an admin has uploaded one */}
       {b && (
         <section className="pg-banner" aria-label={page.title}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -56,7 +61,7 @@ export default async function InfoPage({ params }) {
           </>
         ) : (
           <>
-            {/* content server e sanitize kora (sanitize-html) */}
+            {/* content is sanitized on the server (sanitize-html) */}
             <div className="rich" dangerouslySetInnerHTML={{ __html: page.content || '' }} />
             <div className="pg-cta">
               <a className="btn btn-primary" href={`tel:${site.hotline}`}>Call {site.hotline}</a>

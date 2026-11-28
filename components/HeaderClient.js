@@ -88,19 +88,21 @@ export default function HeaderClient({ site, nav = NAV }) {
           {nav.map((item) => {
             const hs = [item.href, ...(item.children || []).map((c) => c.href)].map((h) => h.split('?')[0]);
             const active = item.href === '/' ? path === '/' : hs.some((h) => h !== '/' && (path === h || path.startsWith(h.split('/').slice(0, 2).join('/') + '/') || path === h.split('/').slice(0, 2).join('/')));
+            const isOpen = sub === item.label;
             return (
-              <li key={item.label} className={`nav-item ${active ? 'active' : ''} ${sub === item.label ? 'sub-open' : ''}`}>
+              <li key={item.label} className={`nav-item ${active ? 'active' : ''} ${isOpen ? 'sub-open' : ''}`}>
                 <div className="nav-row">
-                  <Link
-                    href={item.href}
-                    onClick={(e) => {
-                      // Phone menu (open) e dropdown ache emon item chaple age list khulbe, page e jabe na
-                      if (open && item.children?.length) { e.preventDefault(); setSub(sub === item.label ? null : item.label); }
-                      else { setOpen(false); setSub(null); }
-                    }}
-                  >{item.label}</Link>
+                  {/* Nam e click = sorasori page e jabe (All Services / All About ...). Phone menu o bondho hoye jabe */}
+                  <Link href={item.href} onClick={() => { setOpen(false); setSub(null); }}>{item.label}</Link>
+                  {/* Chhoto arrow e click = shudhu dropdown khulbe/bondho hobe */}
                   {item.children && (
-                    <button className="chev" aria-label={`${item.label} submenu`} onClick={() => setSub(sub === item.label ? null : item.label)}>
+                    <button
+                      type="button"
+                      className="chev"
+                      aria-label={`${item.label} submenu`}
+                      aria-expanded={isOpen}
+                      onClick={() => setSub(isOpen ? null : item.label)}
+                    >
                       <Icon name="down" size={16} />
                     </button>
                   )}

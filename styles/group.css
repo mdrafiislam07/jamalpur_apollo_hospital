@@ -1,0 +1,134 @@
+/* =====================================================
+   Group card grid (/services, /about, /admission ...)
+   Prefix: gp-   (detail.css er purono gx- style ar lage na)
+   ===================================================== */
+
+/* ---------- hero (default blue; admin banner dile chobi) ---------- */
+.gp-hero{position:relative;isolation:isolate;overflow:hidden;color:#fff;
+  background:linear-gradient(120deg,#123f9f 0%,#1f5fd6 55%,#3d8bff 100%);
+  padding:clamp(34px,6vw,76px) 0 clamp(70px,9vw,120px)}
+.gp-hero::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;
+  background-image:radial-gradient(rgba(255,255,255,.28) 1.2px,transparent 1.4px);background-size:26px 26px;
+  -webkit-mask-image:linear-gradient(90deg,transparent 5%,#000 70%);mask-image:linear-gradient(90deg,transparent 5%,#000 70%)}
+.gp-orb{position:absolute;z-index:-1;border-radius:50%;pointer-events:none}
+.gp-orb1{right:-120px;top:-140px;width:min(520px,70vw);aspect-ratio:1;background:radial-gradient(circle,rgba(255,255,255,.34),rgba(255,255,255,0) 68%)}
+.gp-orb2{left:-100px;bottom:-180px;width:min(420px,60vw);aspect-ratio:1;background:radial-gradient(circle,rgba(110,168,254,.55),rgba(110,168,254,0) 70%)}
+
+/* admin banner thakle */
+.gp-hero.has-img{display:flex;align-items:flex-end;min-height:clamp(300px,34vw,460px);background:#123f9f}
+.gp-hero.has-img::before,.gp-hero.has-img .gp-orb{display:none}
+.gp-hero.has-img .gp-hero-in{width:100%}
+.gp-hero-img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:center}
+.gp-hero-veil{position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(100deg,rgba(14,52,140,.92) 0%,rgba(24,80,190,.72) 42%,rgba(31,95,214,.2) 100%)}
+
+.gp-hero-in{position:relative}
+.gp-crumb{display:inline-flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:clamp(14px,2.4vw,22px);padding:7px 16px;border-radius:999px;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  font-size:.9rem;color:rgba(255,255,255,.85)}
+.gp-crumb a{color:#fff;font-weight:600}
+.gp-crumb a:hover{text-decoration:underline;color:#fff}
+.gp-crumb [aria-current]{color:#fff;font-weight:600}
+.gp-hero h1{margin:0 0 .35em;color:#fff;font-size:clamp(2rem,5vw,3.6rem);font-weight:800;line-height:1.08;letter-spacing:-.03em;text-shadow:0 2px 18px rgba(8,30,90,.25)}
+.gp-intro{margin:0;max-width:640px;font-size:clamp(1rem,1.4vw,1.2rem);line-height:1.65;color:rgba(255,255,255,.92)}
+
+/* ---------- floating search bar ---------- */
+.gp{position:relative;padding-bottom:clamp(48px,7vw,96px)}
+.gp-bar{position:relative;z-index:2;display:flex;align-items:center;gap:14px;margin:calc(clamp(30px,4vw,40px)*-1) 0 clamp(24px,3.4vw,40px);
+  padding:10px 10px 10px 12px;background:#fff;border:1px solid #e3eaf8;border-radius:20px;
+  box-shadow:0 18px 44px rgba(18,63,159,.16),0 2px 6px rgba(18,63,159,.06)}
+.gp-search{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:0 14px;border-radius:14px;background:#f3f7fd;border:1px solid transparent;color:#5a6781;
+  transition:border-color .2s,box-shadow .2s,background-color .2s}
+.gp-search:focus-within{background:#fff;border-color:#1f5fd6;box-shadow:0 0 0 4px rgba(31,95,214,.16)}
+.gp-search input{flex:1;min-width:0;border:0;background:none;outline:0!important;box-shadow:none!important;padding:13px 0;min-height:0;font:inherit;font-size:1.02rem;color:#1c2c52}
+.gp-search input::-webkit-search-cancel-button{display:none}
+.gp-clear{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border:0;border-radius:50%;background:#dbe7fb;color:#1749a8;cursor:pointer;padding:0;min-height:0}
+.gp-clear:hover{background:#1f5fd6;color:#fff}
+.gp-count{flex:none;padding:0 14px;color:#5a6781;font-size:.98rem;white-space:nowrap}
+.gp-count b{color:#1f5fd6;font-size:1.25rem;font-weight:800;margin-right:2px}
+
+/* ---------- cards ---------- */
+.gp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,255px),1fr));gap:clamp(14px,2vw,26px);list-style:none;margin:0;padding:0}
+.gp-grid>li{min-width:0;animation:gp-up .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*55ms)}
+@keyframes gp-up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+.gp-card{position:relative;display:flex;flex-direction:column;height:100%;overflow:hidden;color:inherit;text-decoration:none!important;
+  background:#fff;border:1px solid #e3eaf8;border-radius:22px;box-shadow:0 1px 2px rgba(18,63,159,.05),0 8px 22px rgba(18,63,159,.08);
+  transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
+.gp-card:focus-visible{outline:3px solid #6ea8fe;outline-offset:3px}
+.gp-media{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:#dbe7fb;isolation:isolate}
+.gp-img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.gp-ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.85);
+  background:linear-gradient(135deg,#1f5fd6,#3d8bff 60%,#6ea8fe)}
+.gp-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,40,110,.12) 0%,rgba(10,40,110,0) 32%,rgba(10,40,110,.82) 100%);
+  transition:opacity .35s}
+.gp-num{position:absolute;left:14px;top:14px;padding:4px 11px;border-radius:999px;font:700 .78rem/1.2 var(--font-head,inherit);letter-spacing:.06em;color:#fff;
+  background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.gp-name{position:absolute;left:16px;right:70px;bottom:14px;margin:0;color:#fff;font-size:clamp(1.02rem,1.2vw,1.2rem);font-weight:700;line-height:1.25;letter-spacing:-.01em;
+  text-shadow:0 2px 10px rgba(0,0,0,.35);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gp-go{position:absolute;right:14px;bottom:14px;width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:50%;color:#fff;
+  background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.4);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  transition:background-color .3s,color .3s,transform .3s}
+.gp-body{display:flex;flex-direction:column;gap:12px;flex:1;padding:16px 18px 18px}
+.gp-desc{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;color:#5a6781;font-size:.97rem;line-height:1.6}
+.gp-more{margin-top:auto;display:inline-flex;align-items:center;gap:6px;color:#1749a8;font-weight:700;font-size:.95rem}
+.gp-more svg{transition:transform .3s}
+
+@media (hover:hover) and (pointer:fine){
+  .gp-card:hover{transform:translateY(-8px);border-color:#bcd2f7;box-shadow:0 4px 10px rgba(18,63,159,.08),0 28px 54px rgba(18,63,159,.2)}
+  .gp-card:hover .gp-img{transform:scale(1.09)}
+  .gp-card:hover .gp-go{background:#fff;color:#1f5fd6;transform:translateX(3px)}
+  .gp-card:hover .gp-more svg{transform:translateX(5px)}
+}
+@media (hover:none){.gp-card:active{transform:scale(.985)}}
+
+/* ---------- empty ---------- */
+.gp-empty{display:flex;flex-direction:column;align-items:center;gap:12px;padding:clamp(40px,7vw,80px) 16px;text-align:center;color:#5a6781}
+.gp-empty svg{color:#6ea8fe}
+.gp-empty p{margin:0;font-size:1.1rem}
+
+/* ---------- help panel (clean, professional, one accent) ---------- */
+.gp-help{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(16px,2.6vw,30px);
+  margin-top:clamp(36px,5vw,64px);padding:clamp(20px,3vw,30px) clamp(20px,3.4vw,38px) clamp(20px,3vw,30px) clamp(24px,3.6vw,42px);
+  background:linear-gradient(180deg,#fff 0%,#f7faff 100%);border:1px solid #e3eaf8;border-radius:22px;overflow:hidden;
+  box-shadow:0 1px 2px rgba(18,63,159,.04),0 16px 36px rgba(18,63,159,.07)}
+.gp-help::before{content:"";position:absolute;left:0;top:20px;bottom:20px;width:4px;border-radius:0 4px 4px 0;background:#1f5fd6}
+.gp-help-ico{display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:16px;background:#eaf1fe;color:#1f5fd6;border:1px solid #d8e5fb}
+.gp-help-txt{min-width:0}
+.gp-help h2{margin:0 0 .3em;color:#14275a;font-size:clamp(1.15rem,1.8vw,1.42rem);font-weight:700;letter-spacing:-.015em;line-height:1.25}
+.gp-help p{margin:0;max-width:560px;color:#5a6781;font-size:1rem;line-height:1.6}
+.gp-help-act{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:12px}
+.gp-help-call{display:flex;flex-direction:column;gap:2px;padding:8px 20px;border:1px solid #d6e2f7;border-radius:14px;background:#fff;color:#14275a;text-decoration:none!important;
+  transition:border-color .2s,box-shadow .2s}
+.gp-help-call small{font-size:.72rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#6a7894}
+.gp-help-call b{font-size:1.08rem;font-weight:700;letter-spacing:.01em}
+.gp-help-call:hover{border-color:#1f5fd6;box-shadow:0 0 0 3px rgba(31,95,214,.12);color:#14275a}
+.gp-help-act .btn{min-height:54px;padding-left:26px;padding-right:26px}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .gp-help{grid-template-columns:auto 1fr}
+  .gp-help-act{grid-column:1/-1;justify-content:flex-start}
+}
+@media (max-width:760px){
+  .gp-bar{flex-wrap:wrap;gap:8px;padding:10px}
+  .gp-search{flex:1 1 100%}
+  .gp-count{padding:0 6px}
+}
+@media (max-width:560px){
+  .gp-grid{grid-template-columns:1fr}
+  .gp-media{aspect-ratio:16/10}
+  .gp-card{border-radius:18px}
+  .gp-hero{padding-bottom:72px}
+  .gp-hero.has-img{min-height:260px}
+  .gp-hero-veil{background:linear-gradient(180deg,rgba(14,52,140,.55) 0%,rgba(14,52,140,.9) 100%)}
+  .gp-help{grid-template-columns:1fr;gap:14px;padding:22px 20px 22px 24px;border-radius:18px}
+  .gp-help-ico{width:48px;height:48px;border-radius:14px}
+  .gp-help-act{flex-direction:column;align-items:stretch;gap:10px}
+  .gp-help-call{align-items:center;text-align:center}
+  .gp-help-act .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  .gp-grid>li{animation:none}
+  .gp-card,.gp-img,.gp-go,.gp-more svg{transition:none!important}
+}

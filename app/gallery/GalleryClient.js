@@ -16,7 +16,7 @@ export default function GalleryClient({ photos, videos }) {
         <button role="tab" aria-selected={tab === 'videos'} className={`chip-btn ${tab === 'videos' ? 'on' : ''}`} onClick={() => setTab('videos')}>Videos ({videos.length})</button>
       </div>
 
-      {tab === 'photos' && (photos.length === 0 ? <p className="muted">Ekhono kono chobi upload kora hoyni.</p> : (
+      {tab === 'photos' && (photos.length === 0 ? <p className="muted">Not Found</p> : (
         <div className="gal-grid">
           {photos.map((p) => (
             <button key={p._id} className="gal-item" onClick={() => setBig(p)} aria-label={`Open: ${p.title}`}>
@@ -27,7 +27,7 @@ export default function GalleryClient({ photos, videos }) {
         </div>
       ))}
 
-      {tab === 'videos' && (videos.length === 0 ? <p className="muted">Ekhono kono video add kora hoyni.</p> : (
+      {tab === 'videos' && (videos.length === 0 ? <p className="muted">Not Found</p> : (
         <div className="vid-grid">
           {videos.map((v) => (
             <article key={v._id}><YouTube id={v.youtubeId} title={v.title} /><h3>{v.title}</h3>{v.description && <p className="muted">{v.description}</p>}</article>
