@@ -6,6 +6,7 @@ import DoctorCard from '@/components/DoctorCard';
 import SectionTitle from '@/components/SectionTitle';
 import YouTube from '@/components/YouTube';
 import NewsCard from '@/components/NewsCard';
+import BodyMap from '@/components/BodyMap';
 import { serverGet } from '@/lib/api';
 import { getSettings, getMenu } from '@/lib/content';
 import { cld } from '@/lib/img';
@@ -36,18 +37,19 @@ const FacIcon = ({ k }) => (
 const Heading = ({ text }) => String(text || '').split(/\[\[(.+?)\]\]/).map((p, i) => (i % 2 ? <em key={i}>{p}</em> : p));
 
 export default async function Home() {
-  const [site, docs, news, fb, vids, menu] = await Promise.all([
+  const [site, docs, news, fb, vids, menu, bodyMap] = await Promise.all([
     getSettings(),
     serverGet('/doctors?limit=8', { items: FALLBACK_DOCTORS }),
     serverGet('/news?limit=3', { items: FALLBACK_NEWS }),
     serverGet('/feedback', { items: FALLBACK_FEEDBACK }),
     serverGet('/media?type=video&limit=30', { items: [] }),
-    getMenu()
+    getMenu(),
+    serverGet('/doctors/body-parts', { items: [] })
   ]);
   // Admin > Settings > Home hero banners. Kichu na dile 2 ta demo banner dekhabe
   const DEMO_BANNERS = [{ url: '/banners/demo-1.svg' }, { url: '/banners/demo-2.svg' }];
   const slides = (site.heroBanners?.length ? site.heroBanners : DEMO_BANNERS).map((b) => ({
-    url: b.url.startsWith('/') ? b.url : cld(b.url, 'w_1920,c_limit,q_auto,f_auto'),
+    url: b.url.startsWith('/') ? b.url : cld(b.url, 'w_1920,c_limit,q_auto:best,f_auto'),
     alt: site.siteName
   }));
   // Quick tiles: Ambulance button bad, tar jayga e Location button (click korle Google Map khule)
@@ -73,11 +75,11 @@ export default async function Home() {
   const svcItems = cards.length ? svcAll : svcAll.slice(0, 8);
   const svcMore = svcMenu?.href || svcAll[0]?.href || '/services/emergency';
   const imgUrl = (u, t) => (u.startsWith('/') ? u : cld(u, t));
-  const deptImg = (u) => imgUrl(u, 'w_480,h_360,c_fill,g_auto,q_auto,f_auto');
-  const svcImg = (u) => imgUrl(u, 'w_760,h_580,c_fill,g_auto,q_auto,f_auto');
+  const deptImg = (u) => imgUrl(u, 'w_480,h_360,c_fill,g_auto,q_auto:best,f_auto');
+  const svcImg = (u) => imgUrl(u, 'w_760,h_580,c_fill,g_auto,q_auto:best,f_auto');
   const aboutVideo = vid('about'), techVideo = vid('technology'), newsVideo = vid('news');
   const aboutImg = site.aboutImage
-    ? (site.aboutImage.startsWith('/') ? site.aboutImage : cld(site.aboutImage, 'w_1200,c_limit,q_auto,f_auto'))
+    ? (site.aboutImage.startsWith('/') ? site.aboutImage : cld(site.aboutImage, 'w_1600,c_limit,q_auto:best,f_auto'))
     : '';
   // Know More: admin e link dile seta, na hole About menu-r prothom page
   const aboutMenu = (menu || []).find((m) => m.group === 'about');
@@ -125,32 +127,28 @@ export default async function Home() {
       )}
 
       {/* DOCTORS */}
-      {show('doctors') && (
+      {show('doctors') && docs.items.length > 0 && (
         <section className="section section-tint">
           <div className="container">
             <SectionTitle title={H.doctorsTitle} />
-            <Carousel label="Doctors">
-              {docs.items.map((d) => <div className="car-item doc-item" key={d._id}><DoctorCard d={d} /></div>)}
-            </Carousel>
+            {/* 3 jon ba kom doctor hole carousel na, shada grid (carousel loop er jonno card duplicate kore dekhate pare) */}
+            {docs.items.length <= 3
+              ? <div className="dc-grid">{docs.items.map((d) => <DoctorCard key={d._id} d={d} />)}</div>
+              : (
+                <Carousel label="Doctors">
+                  {docs.items.map((d) => <div className="car-item doc-item" key={d._id}><DoctorCard d={d} /></div>)}
+                </Carousel>
+              )}
             <p className="center"><Link href="/doctors" className="btn btn-outline">View all doctors</Link></p>
           </div>
         </section>
       )}
 
-      {/* FEEDBACK */}
-      {show('feedback') && (
-        <section className="section container">
-          <SectionTitle title={H.feedbackTitle} />
-          <Carousel label="Patient feedback">
-            {fb.items.map((t) => (
-              <figure className="car-item quote" key={t._id}>
-                <p className="bn">{H.feedbackTagline}</p>
-                <Icon name="quote" size={34} />
-                <blockquote className="bn">{t.message}</blockquote>
-                <figcaption>{t.name}<small>{'★'.repeat(t.rating || 5)}</small></figcaption>
-              </figure>
-            ))}
-          </Carousel>
+      {/* BODY MAP: shorir er ongsho -> department -> doctor */}
+      {show('bodymap') && bodyMap.items?.length > 0 && (
+        <section className="section container bm-section">
+          <SectionTitle title="Find A Doctor By Body Area" />
+          <BodyMap items={bodyMap.items} brand={site.siteName} />
         </section>
       )}
 
@@ -263,6 +261,23 @@ export default async function Home() {
               {news.items.map((n) => <NewsCard key={n._id} n={n} more />)}
             </div>
           </div>
+        </section>
+      )}
+
+      {/* FEEDBACK */}
+      {show('feedback') && (
+        <section className="section container">
+          <SectionTitle title={H.feedbackTitle} />
+          <Carousel label="Patient feedback">
+            {fb.items.map((t) => (
+              <figure className="car-item quote" key={t._id}>
+                <p className="bn">{H.feedbackTagline}</p>
+                <Icon name="quote" size={34} />
+                <blockquote className="bn">{t.message}</blockquote>
+                <figcaption>{t.name}<small>{'★'.repeat(t.rating || 5)}</small></figcaption>
+              </figure>
+            ))}
+          </Carousel>
         </section>
       )}
     </>

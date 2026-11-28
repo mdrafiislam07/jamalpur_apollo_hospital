@@ -241,7 +241,7 @@ export default function ChatWidget() {
       {open && (
         <section className="lcc-panel" role="dialog" aria-label="AI Assistant">
           <header>
-            <div><b>Life Care AI Assistant</b><small>চিকিৎসা পরামর্শ নয় · তথ্য ও অ্যাপয়েন্টমেন্ট সহায়তা</small></div>
+            <div><b>Apollo Hospital AI Assistant</b><small>চিকিৎসা পরামর্শ নয় · তথ্য ও অ্যাপয়েন্টমেন্ট সহায়তা</small></div>
             <button type="button" onClick={reset} aria-label="নতুন চ্যাট" title="নতুন চ্যাট">↺</button>
             <button type="button" onClick={() => setOpen(false)} aria-label="বন্ধ করুন"><Icon name="x" size={18} /></button>
           </header>

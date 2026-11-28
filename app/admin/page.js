@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useAuth } from '@/components/AuthProvider';
 import { api } from '@/lib/api';
 import { cld } from '@/lib/img';
+import { BODY_PARTS } from '@/lib/bodyParts';
 import { Alert, Field, PageHero } from '@/components/Ui';
 import ImageUpload from '@/components/ImageUpload';
 import SettingsEditor from '@/components/admin/SettingsEditor';
@@ -18,7 +19,7 @@ const TABS = ['Overview', 'Appointments', 'Ambulance', 'Messages', 'Doctors', 'N
 const SELF_LOADING = ['Settings', 'Pages', 'About Data', 'Banners', 'Packages', 'Menu', 'Footer'];   // ei tab gulo nijer data nije load kore
 const DAYS = ['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
 const PLACEMENTS = [['gallery', 'Gallery'], ['about', 'Home – About section'], ['technology', 'Home – Technology section'], ['news', 'Home – News section']];
-const blank = { days: [], placement: 'gallery' };
+const blank = { days: [], bodyParts: [], placement: 'gallery' };
 const lines = (t) => String(t || '').split('\n').map((x) => x.trim()).filter(Boolean);
 
 export default function Admin() {
@@ -31,6 +32,9 @@ export default function Admin() {
   const [img, setImg] = useState(null);
   const [mediaKind, setMediaKind] = useState('video');
   const reqId = useRef(0);
+  const [editId, setEditId] = useState(null);
+  const formRef = useRef(null);
+  const origPhoto = useRef('');
 
   useEffect(() => { if (ready && (!user || user.role !== 'admin')) router.replace('/login'); }, [ready, user, router]);
 
@@ -52,17 +56,42 @@ export default function Admin() {
   }, [tab, token]);
   useEffect(() => { load(); }, [load]);
 
-  const switchTab = (t) => { setData(null); setTab(t); setOk(''); setForm(blank); setImg(null); };
-  const act = async (fn, msg) => { setErr(''); setOk(''); try { await fn(); if (msg) setOk(msg); setForm(blank); setImg(null); load(); } catch (e) { setErr(e.message); } };
+  const switchTab = (t) => { setData(null); setTab(t); setOk(''); setForm(blank); setImg(null); setEditId(null); };
+  const act = async (fn, msg) => { setErr(''); setOk(''); try { await fn(); if (msg) setOk(msg); setForm(blank); setImg(null); setEditId(null); load(); } catch (e) { setErr(e.message); } };
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
+  const toggleBody = (p) => setForm({ ...form, bodyParts: (form.bodyParts || []).includes(p) ? form.bodyParts.filter((x) => x !== p) : [...(form.bodyParts || []), p] });
   const toggleDay = (d) => setForm({ ...form, days: form.days.includes(d) ? form.days.filter((x) => x !== d) : [...form.days, d] });
   const del = (path, name) => { if (confirm(`"${name}" delete korben? Cloudinary theke-o chobi muchhe jabe.`)) act(() => api(path, { method: 'DELETE', token }), 'Delete hoyeche'); };
 
-  const addDoctor = (e) => { e.preventDefault(); act(() => api('/doctors', { method: 'POST', token, body: {
-    name: form.name, nameBn: form.nameBn || undefined, department: form.department, designation: form.designation || undefined,
-    degrees: form.degrees || undefined, experience: form.experience || undefined, about: form.about || undefined,
-    specialties: lines(form.specialties).length ? lines(form.specialties) : undefined, fee: Number(form.fee) || 800, days: form.days, startTime: form.startTime || '09:00', endTime: form.endTime || '17:00',
-    photo: img?.url, photoPublicId: img?.publicId } }), 'Doctor add hoyeche'); };
+  const startEdit = (d) => {
+    setErr(''); setOk(''); setEditId(d._id); origPhoto.current = d.photo || '';
+    setForm({ ...blank, name: d.name || '', nameBn: d.nameBn || '', department: d.department || '', designation: d.designation || '',
+      degrees: d.degrees || '', experience: d.experience || '', fee: d.fee ?? '', startTime: d.startTime || '09:00', endTime: d.endTime || '17:00',
+      specialties: (d.specialties || []).join('\n'), about: d.about || '', days: d.days || [], bodyParts: d.bodyParts || [] });
+    setImg(d.photo ? { url: d.photo, publicId: d.photoPublicId } : null);
+    setTimeout(() => formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+  };
+  const cancelEdit = () => { setEditId(null); setForm(blank); setImg(null); };
+
+  const saveDoctor = (e) => {
+    e.preventDefault();
+    const editing = !!editId;
+    const fee = Number(form.fee) > 0 ? Number(form.fee) : null;           // fee na dile null => user der kache fee dekhabe na
+    const opt = (v) => (v && String(v).trim() ? String(v).trim() : (editing ? '' : undefined));
+    const body = {
+      name: form.name, department: form.department,
+      nameBn: opt(form.nameBn), designation: opt(form.designation), degrees: opt(form.degrees), experience: opt(form.experience), about: opt(form.about),
+      specialties: lines(form.specialties), days: form.days, bodyParts: form.bodyParts || [], startTime: form.startTime || '09:00', endTime: form.endTime || '17:00'
+    };
+    if (editing) {
+      body.fee = fee;
+      if ((img?.url || '') !== origPhoto.current) { body.photo = img?.url || null; body.photoPublicId = img?.publicId || null; }   // chobi bodlale-i pathao
+    } else {
+      if (fee) body.fee = fee;
+      if (img?.url) { body.photo = img.url; body.photoPublicId = img.publicId; }
+    }
+    act(() => api(editing ? `/doctors/${editId}` : '/doctors', { method: editing ? 'PUT' : 'POST', token, body }), editing ? 'Doctor update hoyeche' : 'Doctor add hoyeche');
+  };
 
   const addNews = (e) => { e.preventDefault(); act(() => api('/news', { method: 'POST', token, body: {
     title: form.title, excerpt: form.excerpt, content: form.content || undefined, youtubeUrl: form.youtubeUrl || undefined,
@@ -123,7 +152,8 @@ export default function Admin() {
 
         {tab === 'Doctors' && (
           <>
-            <form className="card form-grid" onSubmit={addDoctor}>
+            <form ref={formRef} className="card form-grid" onSubmit={saveDoctor}>
+              {editId && <p className="full"><b>Doctor edit korchen.</b> Poriborton kore "Update doctor" chapun.</p>}
               <ImageUpload folder="doctors" token={token} value={img} onChange={setImg} label="Doctor photo (Cloudinary)" />
               <Field label="Name *"><input required value={form.name || ''} onChange={set('name')} /></Field>
               <Field label="Name (Bangla)"><input value={form.nameBn || ''} onChange={set('nameBn')} /></Field>
@@ -137,12 +167,19 @@ export default function Admin() {
               <div className="full"><Field label="Specialized in" hint="Prottek line e ekta (doctor profile page e dekhabe)"><textarea rows={4} value={form.specialties || ''} onChange={set('specialties')} placeholder={'Skin & VD Specialist\nSkin Disease'} /></Field></div>
               <div className="full"><Field label="About doctor" hint="Doctor profile page e dekhabe. Paragraph alada korte majhe faka line din"><textarea rows={6} value={form.about || ''} onChange={set('about')} /></Field></div>
               <div className="field full"><span>Visiting days</span><div className="chips">{DAYS.map((d) => <button type="button" key={d} className={`chip-btn ${form.days.includes(d) ? 'on' : ''}`} onClick={() => toggleDay(d)}>{d}</button>)}</div></div>
-              <button className="btn btn-primary btn-lg full">Add doctor</button>
+              <div className="field full"><span>Body area (kon kon ongsher rogi dekhen)</span>
+                <div className="chips">{BODY_PARTS.map((p) => <button type="button" key={p} className={`chip-btn ${(form.bodyParts || []).includes(p) ? 'on' : ''}`} onClick={() => toggleBody(p)}>{p}</button>)}</div>
+                <small>Home page er "Find a doctor by body area" e user ei ongsho select korle ei doctor dekhabe.</small></div>
+              <div className="full" style={{ display: 'flex', gap: 12 }}>
+                <button className="btn btn-primary btn-lg" style={{ flex: 1 }}>{editId ? 'Update doctor' : 'Add doctor'}</button>
+                {editId && <button type="button" className="btn btn-outline btn-lg" onClick={cancelEdit}>Cancel</button>}
+              </div>
             </form>
             {Array.isArray(data) && <div className="admin-list">{data.map((d) => (
               <div className="admin-row" key={d._id}>
                 {d.photo ? <img src={cld(d.photo, 'w_112,h_112,c_fill,g_face')} alt="" /> : null}
                 <div className="grow"><b>{d.name}</b><small>{d.department} · {d.days?.join(', ')}</small></div>
+                <button className="btn btn-sm btn-outline" onClick={() => startEdit(d)}>Edit</button>
                 <button className="btn btn-sm btn-del" onClick={() => del(`/doctors/${d._id}`, d.name)}>Delete</button>
               </div>))}</div>}
           </>

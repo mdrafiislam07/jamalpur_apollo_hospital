@@ -41,9 +41,8 @@ export default async function DoctorProfile({ params }) {
     serverGet(`/doctors?department=${encodeURIComponent(d.department)}&limit=5`, { items: [] })
   ]);
   const related = (rel.items || []).filter((x) => x._id !== d._id).slice(0, 4);
-  const spec = d.specialties?.length ? d.specialties : [d.department];
-  const about = d.about
-    || `${d.name} is a ${d.designation || 'consultant'} in the Department of ${d.department}${d.degrees ? `, qualified with ${d.degrees}` : ''}. Book an appointment to consult with the doctor at ${site.siteName}.`;
+  const spec = d.specialties || [];
+  const about = (d.about || '').trim();
   const tel = String(site.hotline || '').replace(/[^\d+]/g, '');
   const book = `/appointment?doctor=${d._id}`;
 
@@ -83,28 +82,28 @@ export default async function DoctorProfile({ params }) {
 
             <div className="dp-stats">
               <div className="dp-stat"><small>Department</small><b>{d.department}</b></div>
-              <div className="dp-stat"><small>Consultation Fee</small><b>{d.fee ? `৳${d.fee}` : 'Contact hospital'}</b></div>
+              {d.fee > 0 && <div className="dp-stat"><small>Consultation Fee</small><b>৳{d.fee}</b></div>}
               <div className="dp-stat"><small>Visiting Time</small><b>{d.startTime ? `${t12(d.startTime)} – ${t12(d.endTime)}` : '—'}</b></div>
               {d.experience && <div className="dp-stat"><small>Experience</small><b>{d.experience}</b></div>}
             </div>
 
-            <div className="dp-days-box">
+            {d.days?.length > 0 && <div className="dp-days-box">
               <h2 className="dp-h">Visiting Days</h2>
               <div className="dp-days">
                 {DAYS.map((x) => <span key={x} className={`dp-day ${d.days?.includes(x) ? 'on' : ''}`}>{x}</span>)}
               </div>
-            </div>
+            </div>}
 
-            <div className="dp-cols">
-              <section>
+            {(about || spec.length > 0) && <div className="dp-cols">
+              {about && <section>
                 <h2 className="dp-h">About Doctor</h2>
                 {about.split(/\n\s*\n/).map((p, i) => <p key={i} className="dp-about">{p}</p>)}
-              </section>
-              <section>
+              </section>}
+              {spec.length > 0 && <section>
                 <h2 className="dp-h">Specialized In</h2>
                 <ul className="dp-list">{spec.map((s) => <li key={s}><Icon name="check" size={18} />{s}</li>)}</ul>
-              </section>
-            </div>
+              </section>}
+            </div>}
           </main>
         </div>
 

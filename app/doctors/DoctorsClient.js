@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { useSearchParams } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import DoctorCard from '@/components/DoctorCard';
 import { api } from '@/lib/api';
 import '@/styles/doctors.css';
@@ -9,14 +9,23 @@ const LIMIT = 12;
 
 export default function DoctorsClient() {
   const sp = useSearchParams();
-  const [q, setQ] = useState(sp.get('q') || '');
-  const [term, setTerm] = useState((sp.get('q') || '').trim());
-  const [dept, setDept] = useState(sp.get('department') || '');
+  const router = useRouter();
+  // Department URL (?department=...) theke ashe: menu link click korle URL bodlay, tai list-o bodlay
+  const dept = sp.get('department') || '';
+  const urlQ = (sp.get('q') || '').trim();
+
+  const [q, setQ] = useState(urlQ);
+  const [term, setTerm] = useState(urlQ);
   const [page, setPage] = useState(1);
   const [depts, setDepts] = useState([]);
   const [res, setRes] = useState(null);
   const [loading, setLoading] = useState(true);
   const [err, setErr] = useState('');
+
+  // URL e ?q= bodlale search box o bodlabe
+  useEffect(() => { setQ(urlQ); setTerm(urlQ); setPage(1); }, [urlQ]);
+  // Department bodlale prothom page theke
+  useEffect(() => { setPage(1); }, [dept]);
 
   // search box: 350ms thamle tabei search hobe
   useEffect(() => {
@@ -38,9 +47,11 @@ export default function DoctorsClient() {
     return () => { live = false; };
   }, [dept, term, page]);
 
-  const pick = (d) => { setDept(d); setPage(1); };
+  const pick = (d) => router.push(d ? `/doctors?department=${encodeURIComponent(d)}` : '/doctors', { scroll: false });
   const go = (n) => { setPage(n); document.getElementById('dc-list')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
   const items = res?.items || [];
+  // Department chip list e URL er department na thakleo dekhabe (jate active chip bujha jay)
+  const chips = dept && !depts.some((d) => d.name === dept) ? [...depts, { name: dept, count: 0 }] : depts;
 
   return (
     <section className="container section dc-section" id="dc-list">
@@ -51,7 +62,7 @@ export default function DoctorsClient() {
         </label>
         <div className="chips" role="tablist" aria-label="Departments">
           <button type="button" className={`chip-btn ${dept === '' ? 'on' : ''}`} onClick={() => pick('')}>All</button>
-          {depts.map((d) => (
+          {chips.map((d) => (
             <button type="button" key={d.name} className={`chip-btn ${dept === d.name ? 'on' : ''}`} onClick={() => pick(d.name)}>{d.name} <small>({d.count})</small></button>
           ))}
         </div>
