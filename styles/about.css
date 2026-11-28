@@ -114,3 +114,25 @@
   .ab-ctrl,.ab-ctrl .ab-sel{width:100%}
 }
 @media (prefers-reduced-motion:reduce){.ab *{transition:none!important}}
+
+/* ================= PREMIUM LAYER (globals.css er premium variable use kore) ================= */
+.ab{--ab-p:var(--blue);--ab-d:var(--teal-d);--ab-ink:var(--navy);--ab-line:#e1e9f7}
+.ab-search,.ab-sel{box-shadow:var(--shadow)}
+.ab-pill.on,.ab-badge,.ab-qi{background:var(--grad-pro)}
+.ab-pill.on{border-color:transparent;box-shadow:0 8px 16px -8px rgba(18,58,143,.7)}
+.ab-tcard,.ab-scard,.ab-job,.ab-post{position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.ab-tcard::after,.ab-scard::after,.ab-job::after,.ab-post::after{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--edge);transform:scaleX(0);transform-origin:left;transition:transform .4s;z-index:2;pointer-events:none}
+.ab-ic:hover{background:var(--grad-pro);border-color:transparent}
+.ab-dcard{box-shadow:var(--shadow-lg);background:linear-gradient(180deg,#fff,#fbfdff)}
+.ab-eyebrow,.ab-count{padding:5px 12px;border-radius:999px;background:#e8f0fd}
+.ab-eyebrow{display:inline-block}
+.ab-q{transition:background-color .25s}
+.ab-q.open{background:linear-gradient(180deg,#f4f8ff,#fff)}
+.ab-qh{padding-left:12px;padding-right:12px}
+.ab-qa p{padding-left:56px;padding-right:12px}
+.ab-date{font-size:.9rem}
+@media (hover:hover){
+  .ab-tcard:hover,.ab-scard:hover,.ab-job:hover,.ab-post:hover{box-shadow:var(--shadow-lg);border-color:#bcd0f6}
+  .ab-tcard:hover::after,.ab-scard:hover::after,.ab-job:hover::after,.ab-post:hover::after{transform:scaleX(1)}
+}
+@media (max-width:640px){.ab-qa p{padding-left:12px}}

@@ -72,3 +72,15 @@ a.svc:hover{text-decoration:none}
   .svx-arrow{display:none}
 }
 @media (prefers-reduced-motion:reduce){.dpx-card,.svx-card,.svx-img,.dpx-media img{transition:none}}
+
+/* ================= PREMIUM LAYER (globals.css er premium variable use kore) ================= */
+.dpx-card,.svx-card{border-radius:22px}
+.dpx-card::before{height:4px;background:var(--edge)}
+.dpx-media{background:radial-gradient(circle at 75% 20%,rgba(255,255,255,.8),transparent 55%),linear-gradient(160deg,#e8f0fd,#c9dcfb)}
+.dpx-ico{box-shadow:0 0 0 6px rgba(255,255,255,.55),0 12px 24px -6px rgba(18,58,143,.35)}
+.dpx-card:hover .dpx-ico,.dpx-card:hover .dpx-chip{background:var(--grad-pro)}
+.dpx-name{color:var(--navy)}
+.svx-card::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);pointer-events:none}
+.svx-shade{background:linear-gradient(0deg,rgba(6,24,74,.94) 0%,rgba(10,36,104,.52) 42%,rgba(10,36,104,.04) 74%)}
+.svx-body strong::before{content:"";display:block;width:44px;height:11px;margin-bottom:6px;background:#8fdcff;-webkit-mask:var(--ecg) center/100% 100% no-repeat;mask:var(--ecg) center/100% 100% no-repeat}
+@media (max-width:680px){.svx-body strong::before{width:32px;height:9px;margin-bottom:4px}}

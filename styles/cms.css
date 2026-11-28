@@ -283,3 +283,15 @@
   .page-banner::after{width:40px;height:20px}
   .page-banner + .info-layout{padding-top:40px}
 }
+
+/* ================= PREMIUM LAYER (globals.css er premium variable use kore) ================= */
+.rich h2::after{width:72px;height:14px;border-radius:0;background:var(--blue);box-shadow:none;-webkit-mask:var(--ecg) center/100% 100% no-repeat;mask:var(--ecg) center/100% 100% no-repeat}
+.rich img:hover,.rich ul li:hover{transform:none}
+.rich img:hover{box-shadow:var(--shadow-lg)}
+.rich blockquote{border:1px solid #e1e9f7}
+/* admin: form niye kaj korar somoy kichu norbe na */
+.cms-sec,.menu-card{border-radius:18px;border-color:#e1e9f7}
+.cms-sec:hover,.menu-card:hover{transform:none;box-shadow:var(--shadow-lg)}
+.cms-sec>h3::before,.cms-group-title::after{background:var(--grad-pro);box-shadow:none}
+.rt-btn.on{background:var(--grad-pro)}
+.page-banner::after{background:#fff}

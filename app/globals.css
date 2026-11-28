@@ -937,3 +937,123 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--blue);box-s
 }
 @keyframes quickIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.quick .quick-tile,.quick .quick-tile svg{animation:none!important}}
+
+/* ================= HEADER ICON: premium animated clock (admin logo image dile seta thakbe) ================= */
+.site-header .hb .hb-tile:not(.img){background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cstyle%3E.s%2C.m%2C.h%2C.o%7Btransform-origin%3A32px%2032px%3Banimation%3Ar%20linear%20infinite%7D.s%7Banimation-duration%3A6s%7D.m%7Banimation-duration%3A36s%7D.h%7Banimation-duration%3A432s%7D.o%7Banimation-duration%3A3s%7D%40keyframes%20r%7Bto%7Btransform%3Arotate%28360deg%29%7D%7D.p%7Bstroke-dasharray%3A100%3Banimation%3Ad%202.4s%20ease-in-out%20infinite%7D%40keyframes%20d%7B0%25%7Bstroke-dashoffset%3A100%7D55%25%2C85%25%7Bstroke-dashoffset%3A0%7D100%25%7Bstroke-dashoffset%3A-100%7D%7D%40media%20%28prefers-reduced-motion%3Areduce%29%7B.s%2C.m%2C.h%2C.o%2C.p%7Banimation%3Anone%7D%7D%3C/style%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27b%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%236bb8ff%27/%3E%3Cstop%20offset%3D%27.5%27%20stop-color%3D%27%231f5fd6%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%230b2a75%27/%3E%3C/linearGradient%3E%3CradialGradient%20id%3D%27f%27%20cx%3D%27.4%27%20cy%3D%27.32%27%20r%3D%27.75%27%3E%3Cstop%20offset%3D%27.45%27%20stop-color%3D%27%23fff%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23dbe9ff%27/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%2731%27%20fill%3D%27url%28%23b%29%27/%3E%3Ccircle%20class%3D%27o%27%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%2727.3%27%20fill%3D%27none%27%20stroke%3D%27%23bfe6ff%27%20stroke-width%3D%272.4%27%20stroke-linecap%3D%27round%27%20stroke-dasharray%3D%2738%20134%27/%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%2723.6%27%20fill%3D%27url%28%23f%29%27%20stroke%3D%27%230b2a75%27%20stroke-opacity%3D%27.25%27%20stroke-width%3D%271%27/%3E%3Cpath%20d%3D%27M32%2013.2V17.4%27%20stroke%3D%27%231749a8%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20transform%3D%27rotate%280%2032%2032%29%27/%3E%3Cpath%20d%3D%27M32%2013.2V15%27%20stroke%3D%27%238fb4f2%27%20stroke-width%3D%271.1%27%20stroke-linecap%3D%27round%27%20transform%3D%27rotate%2830%2032%2032%29%27/%3E%3Cpath%20d%3D%27M32%2013.2V15%27%20stroke%3D%27%238fb4f2%27%20stroke-width%3D%271.1%27%20stroke-linecap%3D%27round%27%20transform%3D%27rotate%2860%2032%2032%29%27/%3E%3Cpath%20d%3D%27M32%2013.2V17.4%27%20stroke%3D%27%231749a8%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20transform%3D%27rotate%2890%2032%2032%29%27/%3E%3Cpath%20d%3D%27M32%2013.2V15%27%20stroke%3D%27%238fb4f2%27%20stroke-width%3D%271.1%27%20stroke-linecap%3D%27round%27%20transform%3D%27rotate%28120%2032%2032%29%27/%3E%3Cpath%20d%3D%27M32%2013.2V15%27%20stroke%3D%27%238fb4f2%27%20stroke-width%3D%271.1%27%20stroke-linecap%3D%27round%27%20transform%3D%27rotate%28150%2032%2032%29%27/%3E%3Cpath%20d%3D%27M32%2013.2V17.4%27%20stroke%3D%27%231749a8%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20transform%3D%27rotate%28180%2032%2032%29%27/%3E%3Cpath%20d%3D%27M32%2013.2V15%27%20stroke%3D%27%238fb4f2%27%20stroke-width%3D%271.1%27%20stroke-linecap%3D%27round%27%20transform%3D%27rotate%28210%2032%2032%29%27/%3E%3Cpath%20d%3D%27M32%2013.2V15%27%20stroke%3D%27%238fb4f2%27%20stroke-width%3D%271.1%27%20stroke-linecap%3D%27round%27%20transform%3D%27rotate%28240%2032%2032%29%27/%3E%3Cpath%20d%3D%27M32%2013.2V17.4%27%20stroke%3D%27%231749a8%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20transform%3D%27rotate%28270%2032%2032%29%27/%3E%3Cpath%20d%3D%27M32%2013.2V15%27%20stroke%3D%27%238fb4f2%27%20stroke-width%3D%271.1%27%20stroke-linecap%3D%27round%27%20transform%3D%27rotate%28300%2032%2032%29%27/%3E%3Cpath%20d%3D%27M32%2013.2V15%27%20stroke%3D%27%238fb4f2%27%20stroke-width%3D%271.1%27%20stroke-linecap%3D%27round%27%20transform%3D%27rotate%28330%2032%2032%29%27/%3E%3Cg%20class%3D%27h%27%3E%3Cpath%20d%3D%27M32%2032L23.5%2026.5%27%20stroke%3D%27%230b1f56%27%20stroke-width%3D%273.6%27%20stroke-linecap%3D%27round%27/%3E%3C/g%3E%3Cg%20class%3D%27m%27%3E%3Cpath%20d%3D%27M32%2032L43%2022.5%27%20stroke%3D%27%231749a8%27%20stroke-width%3D%272.6%27%20stroke-linecap%3D%27round%27/%3E%3C/g%3E%3Cpath%20class%3D%27p%27%20pathLength%3D%27100%27%20d%3D%27M13%2042H24L27.5%2036L32%2049L36%2039L38.5%2042H51%27%20fill%3D%27none%27%20stroke%3D%27%231f7bf0%27%20stroke-width%3D%272.2%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3Cg%20class%3D%27s%27%3E%3Cpath%20d%3D%27M32%2037V15.5%27%20stroke%3D%27%23e0361f%27%20stroke-width%3D%271.6%27%20stroke-linecap%3D%27round%27/%3E%3C/g%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%273.2%27%20fill%3D%27%23e0361f%27%20stroke%3D%27%23fff%27%20stroke-width%3D%271.4%27/%3E%3C/svg%3E") center/contain no-repeat;border-radius:50%;box-shadow:0 0 0 3px #e3edfd,0 8px 18px rgba(31,95,214,.34)}
+.site-header .hb .hb-tile:not(.img)>*,
+.site-header .hb .hb-tile:not(.img)::after{display:none}
+
+/* ================= USER AVATAR: lekha (MR) er bodole premium men icon ================= */
+.um-chip .um-av,.um-menu .um-av{font-size:0;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27b%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%235aa5ff%27/%3E%3Cstop%20offset%3D%27.55%27%20stop-color%3D%27%231f5fd6%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%230b2a75%27/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%27w%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23fff%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23d5e5ff%27/%3E%3C/linearGradient%3E%3CclipPath%20id%3D%27c%27%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%2732%27/%3E%3C/clipPath%3E%3C/defs%3E%3Cg%20clip-path%3D%27url%28%23c%29%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20fill%3D%27url%28%23b%29%27/%3E%3Cellipse%20cx%3D%2724%27%20cy%3D%278%27%20rx%3D%2734%27%20ry%3D%2720%27%20fill%3D%27%23fff%27%20opacity%3D%27.13%27/%3E%3Cpath%20d%3D%27M9%2066C9%2050%2018%2043.5%2026%2041.5L32%2047L38%2041.5C46%2043.5%2055%2050%2055%2066Z%27%20fill%3D%27url%28%23w%29%27/%3E%3Cpath%20d%3D%27M26%2041.5L32%2056L38%2041.5L32%2044.5Z%27%20fill%3D%27%239cc2ff%27/%3E%3Cpath%20d%3D%27M29.6%2045.5H34.4L33.4%2049L35.2%2059L32%2063L28.8%2059L30.6%2049Z%27%20fill%3D%27%230b2a75%27/%3E%3Cpath%20d%3D%27M21.5%2024C21.5%2016%2026%2013%2032%2013S42.5%2016%2042.5%2024C42.5%2033%2037.5%2039.5%2032%2039.5S21.5%2033%2021.5%2024Z%27%20fill%3D%27url%28%23w%29%27/%3E%3Cpath%20d%3D%27M20.8%2026C19%2015%2025%209.5%2033%2010C41%2010%2045%2016%2043.2%2026C42%2022.5%2041.5%2020.5%2040%2019C35%2022%2027.5%2021.5%2024%2019.5C22.5%2021%2021.6%2023.5%2020.8%2026Z%27%20fill%3D%27%230b2a75%27/%3E%3C/g%3E%3C/svg%3E") center/cover no-repeat}
+
+/* =====================================================================
+   PREMIUM LAYER — shudhu look & feel. Layout, size ar class ager motoi.
+   Signature: heartbeat (ECG) line. Ei block muche dile ager design ferot.
+   ===================================================================== */
+:root{
+  --navy:#0a2468;
+  --shadow:0 1px 2px rgba(10,36,104,.05),0 8px 24px -8px rgba(10,36,104,.12);
+  --shadow-lg:0 2px 6px rgba(10,36,104,.06),0 24px 48px -16px rgba(10,36,104,.24);
+  --grad-pro:linear-gradient(135deg,#2f74ea 0%,#1f5fd6 45%,#123a8f 100%);
+  --edge:linear-gradient(90deg,#0a2468,#1f5fd6 50%,#6fd3ff);
+  --ecg:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2096%2020%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M1%2010H46L52%203L59%2017L65%206L69%2010H95%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E");
+}
+html{scrollbar-color:#8fade8 #eef3fc}
+h1,h2,h3{text-wrap:balance}
+
+/* ---------- header & nav ---------- */
+.site-header::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--edge);z-index:1}
+.mainnav{background:linear-gradient(90deg,#123a8f 0%,#1f5fd6 50%,#123a8f 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+@media (min-width:981px){
+  .nav-item::after{background:#8fdcff;box-shadow:0 0 12px rgba(143,220,255,.8)}
+  .dropdown{border-radius:0 0 16px 16px;border-top-color:#6fd3ff;padding:6px}
+  .dropdown a{border-bottom:0;border-radius:10px;box-shadow:inset 0 0 0 0 var(--blue);transition:background-color .2s,color .2s,box-shadow .2s}
+  .dropdown a:hover{box-shadow:inset 3px 0 0 0 var(--blue)}
+}
+
+/* ---------- buttons ---------- */
+.btn-primary,.btn-outline{position:relative;overflow:hidden;isolation:isolate;border-radius:999px}
+.btn-primary{background:var(--grad-pro);box-shadow:0 10px 22px -10px rgba(18,58,143,.75),inset 0 1px 0 rgba(255,255,255,.28)}
+.btn-primary:hover{background:var(--grad-pro);box-shadow:0 14px 28px -10px rgba(18,58,143,.85),inset 0 1px 0 rgba(255,255,255,.28)}
+.btn-primary::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;z-index:-1;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transition:left .6s ease}
+.btn-primary:hover::after{left:130%}
+.btn-outline{border-color:#b7cbf2;box-shadow:var(--shadow)}
+.btn-outline:hover{background:var(--grad-pro);border-color:transparent}
+
+/* ---------- section title: heartbeat divider (unique signature) ---------- */
+.section-title h2{color:var(--navy);letter-spacing:-.025em}
+.divider{gap:12px}
+.divider span{width:96px;height:20px;background:linear-gradient(90deg,rgba(31,95,214,.12),var(--blue));-webkit-mask:var(--ecg) center/100% 100% no-repeat;mask:var(--ecg) center/100% 100% no-repeat}
+.divider span:last-child{transform:scaleX(-1)}
+.divider svg{box-sizing:content-box;flex:none;padding:10px;border-radius:50%;color:#fff;background:var(--grad-pro);box-shadow:0 0 0 5px #e4eeff,0 10px 20px -8px rgba(18,58,143,.7)}
+.section-tint{background:radial-gradient(900px 360px at 8% 0%,rgba(111,168,254,.16),transparent 70%),radial-gradient(800px 360px at 96% 100%,rgba(31,95,214,.1),transparent 70%),var(--tint)}
+
+/* ---------- hero slider ---------- */
+.hs::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--edge);z-index:3}
+.hs-arrow{background:rgba(255,255,255,.92);border:1px solid #d6e3fa;box-shadow:0 10px 24px -8px rgba(10,36,104,.4);transition:background-color .2s,color .2s}
+.hs-arrow:hover{background:var(--blue);color:#fff}
+.hs-dots button.on{background:var(--blue);box-shadow:0 0 0 2px rgba(255,255,255,.85)}
+
+/* ---------- quick buttons ---------- */
+.quick .quick-tile{border:1px solid rgba(255,255,255,.22);background-image:linear-gradient(160deg,rgba(255,255,255,.16),transparent 55%)}
+
+/* ---------- about ---------- */
+.about2-label{border-left:0;padding:6px 16px;border-radius:999px;background:#e8f0fd;font-size:.76rem}
+.about2-text h2{color:var(--navy)}
+.about2-media{position:relative;isolation:isolate}
+.about2-media::before{content:"";position:absolute;z-index:-1;inset:18px -14px -14px 18px;border-radius:20px;background:var(--grad-pro);opacity:.16}
+.about2-media img,.about2-media .yt,.about2-ph{border:5px solid #fff;border-radius:20px;box-shadow:var(--shadow-lg)}
+
+/* ---------- cards (shob jaygay ek rokom) ---------- */
+.why,.tech,.news-card,.quote,.pkg,.card,.doc-card,.svc{border-color:#e1e9f7;border-radius:18px}
+.why,.tech,.news-card,.quote,.pkg{position:relative;overflow:hidden;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+.why::before,.tech::before,.news-card::before,.quote::before,.pkg::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--edge);transform:scaleX(0);transform-origin:left;transition:transform .4s ease;z-index:2}
+.why{background:linear-gradient(180deg,#fff,#f7faff)}
+.why>svg{box-sizing:content-box;padding:16px;width:40px;height:40px;border-radius:20px;color:#fff;background:var(--grad-pro);box-shadow:0 14px 26px -12px rgba(18,58,143,.75)}
+.why h3{margin-top:20px}
+.tech{border-left:1px solid #e1e9f7;padding-left:26px}
+.tech::after{content:"";position:absolute;left:0;top:22px;bottom:22px;width:4px;border-radius:0 4px 4px 0;background:var(--grad-pro)}
+.quote blockquote{background:linear-gradient(180deg,#f2f7ff,#eaf2ff);border:1px solid #e1e9f7;border-radius:14px}
+.news-photo,.news-img{transition:filter .3s}
+.news-card:hover .news-photo{filter:saturate(1.12) brightness(1.03)}
+body .dc-card{border-color:#e1e9f7;border-radius:20px}
+body .dc-actions .btn{border-radius:999px}
+body .dpx-card,body .svx-card{box-shadow:var(--shadow);transition:transform .3s ease,box-shadow .3s ease}
+.dept-ico{background:var(--grad-pro)}
+.svc{position:relative}
+@media (hover:hover){
+  .why:hover,.tech:hover,.news-card:hover,.quote:hover,.pkg:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:#bcd0f6}
+  .why:hover::before,.tech:hover::before,.news-card:hover::before,.quote:hover::before,.pkg:hover::before{transform:scaleX(1)}
+  body .dpx-card:hover,body .svx-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
+}
+
+/* ---------- facilities ---------- */
+.checks li{align-items:center;padding:10px 14px;margin-bottom:10px;border:1px solid #e1e9f7;border-radius:14px;background:linear-gradient(90deg,#f5f9ff,#fff)}
+.checks svg{box-sizing:content-box;width:14px;height:14px;margin:0;padding:5px;border-radius:50%;color:#fff;background:var(--grad-pro)}
+body .fac-panel{box-shadow:var(--shadow-lg)}
+
+/* ---------- inner pages, forms, tables ---------- */
+.page-hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(120deg,#0a2468,#1f5fd6 80%,#3d86f5)}
+.page-hero::after{content:"";position:absolute;right:-20px;bottom:18px;width:min(520px,70%);height:80px;z-index:-1;background:rgba(255,255,255,.18);-webkit-mask:var(--ecg) center/100% 100% no-repeat;mask:var(--ecg) center/100% 100% no-repeat}
+input,select,textarea{border-radius:12px}
+input:hover,select:hover,textarea:hover{border-color:#93b1ea}
+.chip-btn.on,.info-side a.on,.info-side a.on:hover,.slot.on{background:var(--grad-pro);box-shadow:0 8px 16px -8px rgba(18,58,143,.7)}
+.table-wrap{border-radius:16px}
+.table th{background:linear-gradient(180deg,#f4f8ff,#e9f1ff)}
+
+/* ---------- footer ---------- */
+.site-footer{position:relative;border-top:0;background:radial-gradient(900px 400px at 85% 0%,rgba(111,168,254,.22),transparent 70%),linear-gradient(180deg,#123a8f,rgba(8,25,80,.55)),#0a2468}
+.site-footer::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--edge)}
+.site-footer h4::after{width:52px;height:12px;bottom:-4px;background:#8fdcff;-webkit-mask:var(--ecg) center/100% 100% no-repeat;mask:var(--ecg) center/100% 100% no-repeat}
+.flinks a{transition:transform .2s,color .2s}
+.socials a{border-radius:14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);transition:transform .2s,opacity .2s}
+@media (hover:hover){.flinks a:hover{transform:translateX(5px)}.socials a:hover{transform:translateY(-3px)}}
+
+/* ---------- phone: halka rakha ---------- */
+@media (max-width:680px){
+  .divider span{width:70px;height:16px}
+  .divider svg{padding:8px}
+  .about2-media::before{inset:12px -8px -8px 12px}
+  .page-hero::after{height:54px;bottom:6px}
+}
+@media (prefers-reduced-motion:reduce){.btn-primary::after{display:none}}

@@ -30,3 +30,12 @@
 @media (max-width:600px){
   .pg-cta .btn{flex:1 1 100%;text-align:center;justify-content:center}
 }
+
+/* ================= PREMIUM LAYER (globals.css er premium variable use kore) ================= */
+.pg{--pg-p:var(--blue);--pg-d:var(--navy);--pg-ink:var(--navy);--pg-line:#e1e9f7}
+.pg-banner{position:relative}
+.pg-banner::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--edge)}
+.pg-title{letter-spacing:-.025em}
+.pg-title::after{width:110px;height:20px;margin-top:10px;border-radius:0;background:var(--blue);-webkit-mask:var(--ecg) center/100% 100% no-repeat;mask:var(--ecg) center/100% 100% no-repeat}
+.pg .rich img{border-radius:18px;box-shadow:var(--shadow-lg)}
+.pg .rich blockquote{background:linear-gradient(90deg,#eef4ff,#f9fbff);box-shadow:var(--shadow)}

@@ -86,3 +86,23 @@
   .dp-stats{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){.dc-card,.dc-media img,.dc-skel{transition:none;animation:none}}
+
+/* ================= PREMIUM LAYER (globals.css er premium variable use kore) ================= */
+.dc-card::after{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--edge);transform:scaleX(0);transform-origin:left;transition:transform .4s;z-index:2;pointer-events:none}
+.dc-card .dc-media{box-shadow:inset 0 -30px 40px -30px rgba(10,36,104,.25)}
+.dc-dept{border:1px solid #dbe7fb}
+.dc-fee,.dp-day.on,.dp-h::before{background:var(--grad-pro)}
+.dc-deg{line-clamp:2}
+.dc-meta{border-top-color:#c9d8f4}
+.dc-meta svg{box-sizing:content-box;width:12px;height:12px;padding:3px;border-radius:50%;background:#e8f0fd}
+.dc-empty{border:1.5px dashed #b7cbf2}
+.dp-photo,.dp-main{border-color:#e1e9f7;box-shadow:var(--shadow-lg)}
+.dp-main{position:relative;overflow:hidden}
+.dp-main::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--edge)}
+.dp-name{color:var(--navy)}
+.dp-stats{background:linear-gradient(180deg,#f7faff,#edf4ff)}
+.dp-list li{padding:10px 14px;border:1px solid #e1e9f7;border-radius:14px;background:#f8fbff}
+@media (hover:hover){.dc-card:hover::after{transform:scaleX(1)}}
+/* sticky photo jeno header er niche na dhake */
+@media (min-width:981px){.dp-photo{top:150px}}
+@media (prefers-reduced-motion:reduce){.dc-card .dc-media img{transition:none}}

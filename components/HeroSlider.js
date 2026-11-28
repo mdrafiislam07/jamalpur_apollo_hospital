@@ -1,12 +1,28 @@
 'use client';
 import { useEffect, useRef, useState, useCallback } from 'react';
 
+// Cloudinary banner er jonno screen onujayi choto size (onno URL hole null => ager moto)
+const CLD_T = /\/image\/upload\/w_1920,c_limit,q_auto(?::best)?,f_auto\//;
+const cldSet = (url, widths, extra) => widths
+  .map((w) => `${url.replace(CLD_T, `/image/upload/w_${w},${extra},q_auto,f_auto/`)} ${w}w`)
+  .join(', ');
+function responsive(url) {
+  if (!CLD_T.test(url)) return null;
+  return {
+    // choto phone: CSS je ongsho dekhay (25:17, majhkhan theke) shudhu shetai download hoy
+    phone: cldSet(url, [360, 540, 720, 828, 1080], 'c_lfill,ar_25:17,g_center'),
+    wide: cldSet(url, [960, 1280, 1600, 1920], 'c_limit'),
+    src: url.replace(CLD_T, '/image/upload/w_1920,c_limit,q_auto,f_auto/')
+  };
+}
+
 // Full-width hero banner slider. slides = [{ url, alt }]
 // Auto change (default 5s), dots, arrows, hover/touch pause, swipe, tab hidden hole pause.
 export default function HeroSlider({ slides = [], interval = 5000 }) {
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
   const touchX = useRef(null);
+  const seen = useRef(new Set());
   const n = slides.length;
 
   const go = useCallback((d) => setI((v) => (v + d + n) % n), [n]);
@@ -20,6 +36,10 @@ export default function HeroSlider({ slides = [], interval = 5000 }) {
   }, [n, paused, interval]);
 
   if (!n) return null;
+
+  // shudhu ekhonkar ar porer banner load hoy; ekbar load hole theke jay
+  seen.current.add(i);
+  seen.current.add((i + 1) % n);
 
   const onTouchStart = (e) => { touchX.current = e.touches[0].clientX; setPaused(true); };
   const onTouchEnd = (e) => {
@@ -42,12 +62,28 @@ export default function HeroSlider({ slides = [], interval = 5000 }) {
       onTouchEnd={onTouchEnd}
     >
       <div className="hs-track">
-        {slides.map((s, k) => (
-          <div key={k} className={`hs-slide${k === i ? ' on' : ''}`} aria-hidden={k !== i} style={{ '--bg': `url("${s.url}")` }}>
-            <span className="hs-bg" aria-hidden="true" />
-            <img src={s.url} alt={s.alt || `Banner ${k + 1}`} loading={k === 0 ? 'eager' : 'lazy'} draggable="false" />
-          </div>
-        ))}
+        {slides.map((s, k) => {
+          const r = responsive(s.url);
+          return (
+            <div key={k} className={`hs-slide${k === i ? ' on' : ''}`} aria-hidden={k !== i}>
+              <span className="hs-bg" aria-hidden="true" />
+              {seen.current.has(k) && (
+                <picture style={{ display: 'contents' }}>
+                  {r && <source media="(max-width: 529px)" srcSet={r.phone} sizes="100vw" />}
+                  <img
+                    src={r ? r.src : s.url}
+                    srcSet={r ? r.wide : undefined}
+                    sizes={r ? '(max-width: 768px) 170vw, 100vw' : undefined}
+                    alt={s.alt || `Banner ${k + 1}`}
+                    loading={k === 0 ? 'eager' : 'lazy'}
+                    fetchPriority={k === 0 ? 'high' : 'low'}
+                    draggable="false"
+                  />
+                </picture>
+              )}
+            </div>
+          );
+        })}
       </div>
       {n > 1 && (
         <>

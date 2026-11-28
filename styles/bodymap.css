@@ -165,3 +165,20 @@
 @media (prefers-reduced-motion: reduce) {
   .bm *, .bm *::before, .bm *::after { animation: none !important; transition: none !important; }
 }
+
+/* ================= PREMIUM LAYER (globals.css er premium variable use kore) ================= */
+.bm{--bm-ink:var(--navy);--bm-line:#e1e9f7}
+.bm-svg{background:radial-gradient(closest-side,rgba(111,168,254,.18),transparent)}
+.bm-h em{background:var(--grad-pro);border-color:transparent;color:#fff}
+.bm-seg button.on,.bm-dept.on{background:var(--grad-pro)}
+.bm-dept{border-radius:20px}
+.bm-ico{border-radius:50%}
+.bm-dept.on .bm-ico{box-shadow:0 0 0 4px rgba(255,255,255,.14)}
+.bm-empty{border:1px solid var(--bm-line);background:linear-gradient(180deg,#f7faff,#eef4ff)}
+.bm-empty.dashed{border:1.5px dashed #b7cbf2}
+.bm-doc::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:4px;border-radius:0 4px 4px 0;background:var(--grad-pro)}
+.bm-doc-ph{box-shadow:0 0 0 4px #eaf1ff,0 14px 24px -14px rgba(18,58,143,.6)}
+.bm-btn{border-radius:999px}
+.bm-btn.pri{background:var(--grad-pro)}
+.bm-btn.ghost:hover{border-color:var(--bm-a)}
+@media (max-width:700px){.bm .dc-actions .bm-book{background:var(--grad-pro);border-color:transparent}}

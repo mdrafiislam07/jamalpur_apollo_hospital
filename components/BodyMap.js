@@ -251,7 +251,7 @@ export default function BodyMap({ items = [], brand = '' }) {
               if (phone) return (
                 <article className="dc-card bm-mdoc" key={d._id} style={{ '--i': i }}>
                   <Link href={profile} className="dc-media" aria-label={`${d.name} - view profile`}>
-                    {d.photo ? <img src={cld(d.photo, 'w_600,h_440,c_fill,g_face,q_auto:best,f_auto')} alt={d.name} loading="lazy" /> : <span className="dc-ini">{initials(d.name)}</span>}
+                    {d.photo ? <img src={cld(d.photo, 'w_600,h_440,c_fill,g_face,q_auto,f_auto')} alt={d.name} loading="lazy" /> : <span className="dc-ini">{initials(d.name)}</span>}
                     <span className="dc-dept">{dept}</span>
                     {d.fee > 0 && <span className="dc-fee">Fee ৳{d.fee}</span>}
                   </Link>
@@ -275,7 +275,7 @@ export default function BodyMap({ items = [], brand = '' }) {
               return (
                 <article className="bm-doc" key={d._id} style={{ '--i': i }}>
                   <Link href={profile} className="bm-doc-ph" aria-label={`${d.name} - view profile`}>
-                    {d.photo ? <img src={cld(d.photo, 'w_280,h_360,c_fill,g_face,q_auto:best,f_auto')} alt={d.name} loading="lazy" /> : <span>{initials(d.name)}</span>}
+                    {d.photo ? <img src={cld(d.photo, 'w_280,h_360,c_fill,g_face,q_auto,f_auto')} alt={d.name} loading="lazy" /> : <span>{initials(d.name)}</span>}
                   </Link>
                   <div className="bm-doc-b">
                     {brand && <span className="bm-chip"><Icon name="steth" size={12} />{brand}</span>}
