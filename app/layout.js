@@ -6,6 +6,8 @@ import WhatsAppButton from '@/components/WhatsAppButton';
 import AuthProvider from '@/components/AuthProvider';
 import { getSettings } from '@/lib/content';
 
+export const dynamic = 'force-dynamic';
+
 export const metadata = {
   title: { default: 'Apollo Hospital | Jamalpur', template: '%s | Apollo Hospital' },
   description: '250-bed tertiary care hospital in Jamalpur. Doctor appointment, emergency, ambulance, checkup packages and more. Hotline 10622.',

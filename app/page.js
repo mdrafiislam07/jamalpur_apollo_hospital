@@ -13,7 +13,7 @@ import { cld } from '@/lib/img';
 import '@/styles/home-extra.css';
 import { FALLBACK_DOCTORS, FALLBACK_NEWS, FALLBACK_FEEDBACK } from '@/lib/data';
 
-export const revalidate = 60;
+export const dynamic = 'force-dynamic';
 
 // Location button er map pin icon
 const PinIcon = ({ size = 34 }) => (
