@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { uploadImage } from '@/lib/api';
 import { cld } from '@/lib/img';
 
-// Chobi select korlei Cloudinary te upload hoy. onChange({url, publicId}) | onChange(null)
+// The image is uploaded to Cloudinary (through the API) as soon as it is selected. onChange({url, publicId}) | onChange(null)
 export default function ImageUpload({ folder, token, value, onChange, label = 'Image' }) {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
@@ -13,8 +13,8 @@ export default function ImageUpload({ folder, token, value, onChange, label = 'I
     e.target.value = '';
     if (!file) return;
     setErr('');
-    if (!/^image\/(jpeg|png|webp|avif)$/.test(file.type)) return setErr('Shudhu JPG, PNG, WEBP ba AVIF');
-    if (file.size > 5 * 1024 * 1024) return setErr('Chobi 5MB er choto hote hobe');
+    if (!/^image\/(jpeg|png|webp|avif)$/.test(file.type)) return setErr('Only JPG, PNG, WEBP or AVIF images are allowed');
+    if (file.size > 5 * 1024 * 1024) return setErr('The image must be smaller than 5 MB');
     setBusy(true);
     try { const r = await uploadImage(file, folder, token); onChange({ url: r.url, publicId: r.publicId }); }
     catch (x) { setErr(x.message); } finally { setBusy(false); }

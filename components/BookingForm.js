@@ -12,7 +12,7 @@ export default function BookingForm({ waBase = '' }) {
   const sp = useSearchParams();
   const { token, user } = useAuth() || {};
   const [doctors, setDoctors] = useState([]);
-  const [depts, setDepts] = useState(SPECIALTIES);   // admin notun doctor dile department auto ashbe
+  const [depts, setDepts] = useState(SPECIALTIES);   // a new department appears automatically when the admin adds a doctor
   const [dept, setDept] = useState('');
   const [doctor, setDoctor] = useState(sp.get('doctor') || '');
   const [date, setDate] = useState('');
@@ -21,7 +21,8 @@ export default function BookingForm({ waBase = '' }) {
   const [err, setErr] = useState('');
   const [done, setDone] = useState(null);
   const bot = useBotGuard();
-  const today = new Date().toISOString().slice(0, 10);
+  // Today's date in Bangladesh time (the API also uses Dhaka time; toISOString() is UTC and would show yesterday after midnight in Dhaka)
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dhaka' }).format(new Date());
 
   useEffect(() => {
     api('/doctors/departments').then((d) => { if (d.items?.length) setDepts(d.items.map((i) => i.name)); }).catch(() => {});
