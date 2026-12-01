@@ -2,7 +2,5 @@ node_modules
 .next
 .env
 .env.local
-.env
-node_modules
-.env
-node_modules
+.open-next
+.dev.vars

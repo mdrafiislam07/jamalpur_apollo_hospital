@@ -3,7 +3,9 @@ module.exports = {
   reactStrictMode: true,
   poweredByHeader: false,
   compress: true,
-  output: 'standalone',
+  // output: 'standalone' soriye dilam: OpenNext nijei output banay.
+  // Docker e lagle: DOCKER_BUILD=1 diye build koro.
+  ...(process.env.DOCKER_BUILD ? { output: 'standalone' } : {}),
   async headers() {
     return [{
       source: '/(.*)',
@@ -15,3 +17,8 @@ module.exports = {
     }];
   }
 };
+
+// Local `npm run dev` e Cloudflare binding access er jonno (optional, kintu safe)
+if (process.env.NODE_ENV === 'development') {
+  import('@opennextjs/cloudflare').then((m) => m.initOpenNextCloudflareForDev()).catch(() => {});
+}
