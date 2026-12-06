@@ -33,9 +33,6 @@ const FacIcon = ({ k }) => (
   <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{FAC_ICONS[k]}</svg>
 );
 
-// Heading e [[...]] er vitore ja thake seta highlight (<em>) hoy
-const Heading = ({ text }) => String(text || '').split(/\[\[(.+?)\]\]/).map((p, i) => (i % 2 ? <em key={i}>{p}</em> : p));
-
 export default async function Home() {
   const [site, docs, news, fb, vids, menu, bodyMap] = await Promise.all([
     getSettings(),
@@ -133,10 +130,10 @@ export default async function Home() {
             <SectionTitle title={H.doctorsTitle} />
             {/* 3 jon ba kom doctor hole carousel na, shada grid (carousel loop er jonno card duplicate kore dekhate pare) */}
             {docs.items.length <= 3
-              ? <div className="dc-grid">{docs.items.map((d) => <DoctorCard key={d._id} d={d} />)}</div>
+              ? <div className="dc-grid">{docs.items.map((d, i) => <DoctorCard key={d._id || i} d={d} />)}</div>
               : (
                 <Carousel label="Doctors">
-                  {docs.items.map((d) => <div className="car-item doc-item" key={d._id}><DoctorCard d={d} /></div>)}
+                  {docs.items.map((d, i) => <div className="car-item doc-item" key={d._id || i}><DoctorCard d={d} /></div>)}
                 </Carousel>
               )}
             <p className="center"><Link href="/doctors" className="btn btn-outline">View all doctors</Link></p>
@@ -258,7 +255,7 @@ export default async function Home() {
               </div>
             )}
             <div className="news-grid">
-              {news.items.map((n) => <NewsCard key={n._id} n={n} more />)}
+              {news.items.map((n, i) => <NewsCard key={n._id || i} n={n} more />)}
             </div>
           </div>
         </section>
@@ -269,8 +266,8 @@ export default async function Home() {
         <section className="section container">
           <SectionTitle title={H.feedbackTitle} />
           <Carousel label="Patient feedback">
-            {fb.items.map((t) => (
-              <figure className="car-item quote" key={t._id}>
+            {fb.items.map((t, i) => (
+              <figure className="car-item quote" key={t._id || `${t.name}-${i}`}>
                 <p className="bn">{H.feedbackTagline}</p>
                 <Icon name="quote" size={34} />
                 <blockquote className="bn">{t.message}</blockquote>
