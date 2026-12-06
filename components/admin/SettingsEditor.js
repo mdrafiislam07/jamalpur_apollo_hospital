@@ -266,7 +266,7 @@ export default function SettingsEditor({ token }) {
             <div className="row-actions"><button type="button" className="btn btn-sm btn-del" onClick={() => rowDel('departments', i)}>Remove</button></div>
           </div>
         ))}
-        {f.home.departments.length < 12 && <button type="button" className="btn btn-sm btn-outline" onClick={() => rowAdd('departments', blankDept)}>+ Add department</button>}
+        <button type="button" className="btn btn-sm btn-outline" onClick={() => rowAdd('departments', blankDept)}>+ Add department</button>
       </section>
 
       <section className="card cms-sec"><h3>Home: Services</h3>
