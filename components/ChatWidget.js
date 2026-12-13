@@ -5,23 +5,22 @@ import Icon from './Icons';
 import { SITE } from '@/lib/data';
 import { API_URL } from '@/lib/config';
 
-const STORE_KEY = 'lc_chat_v1';
+const STORE_KEY = 'lc_chat_v2';
 const GREETING = {
   role: 'model', local: true,
-  text: 'আসসালামু আলাইকুম! আমি **Apollo Hospital**-এর AI Assistant।\nডাক্তার খুঁজে দেওয়া, অ্যাপয়েন্টমেন্ট নেওয়া, বা হাসপাতালের যেকোনো তথ্য জানতে আমাকে জিজ্ঞেস করুন।'
+  text: 'Hello! I am the **Apollo Hospital** AI Assistant.\nAsk me to find a doctor, book an appointment, or get any information about the hospital.'
 };
-const CHIPS = ['আমার সমস্যার জন্য ডাক্তার খুঁজে দিন', 'অ্যাপয়েন্টমেন্ট নিতে চাই', 'হাসপাতালের সেবাসমূহ', 'অ্যাম্বুলেন্স সার্ভিস'];
+const CHIPS = ['Find a doctor for my problem', 'I want to book an appointment', 'Hospital services', 'Ambulance service'];
 
-// Pending booking card thakle shudhu spashto "ha/confirm" likhle booking hobe.
-// "ok", "korun" er moto onno kothar shathe mile jay, tai ber kora hoyeche.
+// With a pending booking card, only a clear yes/no confirms or cancels (Bangla input is also accepted)
 const YES = /^(ha+|হ্যাঁ|হ্যা|হা|yes|confirm|confirmed|thik ache|ঠিক আছে|কনফার্ম)[\s.!।]*$/i;
 const NO = /^(na|no|nah|cancel|batil|বাতিল|না)[\s.!।]*$/i;
 
-// Server theke asha page-action gulo client e-o abar check kora hoy
+// Page actions from the server are checked again on the client
 const SAFE_PATH = /^\/(?!\/)[\w\-/?=&%.]*$/;
 const SAFE_TEL = /^\+?\d{3,15}$/;
 
-// Login token (jodi thake) - booking user er account e link korar jonno. Na thakleo guest hishebe kaj kore.
+// Login token (if any) links the booking to the account. Guests work without it.
 function authToken() {
   try {
     for (const k of ['token', 'marh_token', 'lc_token', 'authToken', 'accessToken']) {
@@ -32,8 +31,8 @@ function authToken() {
   return undefined;
 }
 
-// **bold**, [label](/path) ar [label](tel:...) - onno kichu HTML hishebe boshbe na.
-// Internal link e page reload hoy na (Next router).
+// **bold**, [label](/path) and [label](tel:...) only. Nothing else is rendered as HTML.
+// Internal links use the Next router, so the page does not reload.
 function Inline({ text }) {
   const router = useRouter();
   const parts = String(text).split(/(\*\*[^*]+\*\*|\[[^\]]+\]\((?:\/(?!\/)[^)\s]*|tel:[+\d-]+)\))/g);
@@ -64,7 +63,7 @@ function DoctorCard({ d, onBook }) {
         <span>{[d.designation, d.department].filter(Boolean).join(' · ')}</span>
         {d.degrees ? <small>{d.degrees}</small> : null}
         <small>{[d.days?.length ? d.days.join(', ') : null, d.startTime && `${d.startTime}-${d.endTime}`, d.fee != null && `৳${d.fee}`].filter(Boolean).join(' · ')}</small>
-        <button type="button" onClick={() => onBook(d)}>অ্যাপয়েন্টমেন্ট নিন</button>
+        <button type="button" onClick={() => onBook(d)}>Book appointment</button>
       </div>
     </div>
   );
@@ -73,22 +72,22 @@ function DoctorCard({ d, onBook }) {
 function BookingCard({ b, onConfirm, onCancel }) {
   const s = b.summary;
   const rows = [
-    ['ডাক্তার', s.doctor], ['বিভাগ', s.department], ['তারিখ', `${s.date} (${s.weekday})`], ['সময়', s.time],
-    ['রোগী', s.patientName], ['মোবাইল', s.phone], s.age != null && ['বয়স', s.age], s.reason && ['সমস্যা', s.reason], s.fee != null && ['ফি', `৳${s.fee}`]
+    ['Doctor', s.doctor], ['Department', s.department], ['Date', `${s.date} (${s.weekday})`], ['Time', s.time],
+    ['Patient', s.patientName], ['Mobile', s.phone], s.age != null && ['Age', s.age], s.reason && ['Problem', s.reason], s.fee != null && ['Fee', `৳${s.fee}`]
   ].filter(Boolean);
   return (
     <div className="lcc-book">
-      <h4>অ্যাপয়েন্টমেন্ট কনফার্মেশন</h4>
+      <h4>Appointment confirmation</h4>
       <dl>{rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{String(v)}</dd></div>)}</dl>
-      {b.state === 'done' && <p className="lcc-ok">✅ জমা হয়েছে · সিরিয়াল: <b>{b.serial}</b></p>}
-      {b.state === 'cancelled' && <p className="lcc-muted">বাতিল করা হয়েছে</p>}
+      {b.state === 'done' && <p className="lcc-ok">✅ Submitted · Serial: <b>{b.serial}</b></p>}
+      {b.state === 'cancelled' && <p className="lcc-muted">Cancelled</p>}
       {b.state === 'failed' && <p className="lcc-err">{b.error}</p>}
       {(b.state === 'ready' || b.state === 'confirming') && (
         <>
           {b.error && <p className="lcc-err">{b.error}</p>}
           <div className="lcc-book-btns">
-            <button type="button" className="lcc-yes" disabled={b.state === 'confirming'} onClick={onConfirm}>{b.state === 'confirming' ? 'অপেক্ষা করুন…' : 'Confirm'}</button>
-            <button type="button" className="lcc-no" disabled={b.state === 'confirming'} onClick={onCancel}>বাতিল</button>
+            <button type="button" className="lcc-yes" disabled={b.state === 'confirming'} onClick={onConfirm}>{b.state === 'confirming' ? 'Please wait…' : 'Confirm'}</button>
+            <button type="button" className="lcc-no" disabled={b.state === 'confirming'} onClick={onCancel}>Cancel</button>
           </div>
         </>
       )}
@@ -96,7 +95,7 @@ function BookingCard({ b, onConfirm, onCancel }) {
   );
 }
 
-// AI er pathano page-action: "page kholo" ba "call korun" button
+// Page actions sent by the AI: "open page" or "call" buttons
 function ActionButtons({ actions, onGo }) {
   return (
     <div className="lcc-acts">
@@ -105,7 +104,7 @@ function ActionButtons({ actions, onGo }) {
           return <a key={i} className="lcc-act call" href={`tel:${a.tel}`}>{String(a.label || 'Call').slice(0, 40)}</a>;
         }
         if (a?.type === 'navigate' && SAFE_PATH.test(String(a.path || ''))) {
-          return <button key={i} type="button" className="lcc-act" onClick={() => onGo(a.path)}>{String(a.label || 'Page ta kholun').slice(0, 40)}</button>;
+          return <button key={i} type="button" className="lcc-act" onClick={() => onGo(a.path)}>{String(a.label || 'Open page').slice(0, 40)}</button>;
         }
         return null;
       })}
@@ -138,7 +137,7 @@ export default function ChatWidget() {
   useEffect(() => { endRef.current?.scrollIntoView({ block: 'end' }); }, [messages, loading, open]);
   useEffect(() => { if (open) setTimeout(() => inputRef.current?.focus(), 50); }, [open]);
 
-  // textarea input onujayi boro hoy (max 96px)
+  // Textarea grows with the input (max 96px)
   useEffect(() => {
     const el = inputRef.current;
     if (!el) return;
@@ -154,7 +153,7 @@ export default function ChatWidget() {
     return -1;
   };
 
-  // Page e jao. Mobile e panel page dheke dey, tai bondho kore dei.
+  // Go to a page. On mobile the panel covers the page, so close it.
   const go = useCallback((path) => {
     if (!SAFE_PATH.test(String(path || ''))) return;
     if (typeof window !== 'undefined' && window.innerWidth <= 640) setOpen(false);
@@ -175,32 +174,32 @@ export default function ChatWidget() {
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.success) {
         patch(idx, { state: 'done', serial: data.item.serial });
-        add({ role: 'model', text: `✅ আপনার অ্যাপয়েন্টমেন্ট অনুরোধ জমা হয়েছে।\nসিরিয়াল: **${data.item.serial}** · ${data.item.doctor} · ${data.item.date}, ${data.item.timeSlot}\nহাসপাতাল শীঘ্রই কনফার্ম করবে।` });
+        add({ role: 'model', text: `✅ Your appointment request has been submitted.\nSerial: **${data.item.serial}** · ${data.item.doctor} · ${data.item.date}, ${data.item.timeSlot}\nThe hospital will confirm soon.` });
       } else if (res.status === 429 || res.status >= 500) {
-        patch(idx, { state: 'ready', error: data.message || 'এখন সম্ভব হচ্ছে না, একটু পরে আবার চেষ্টা করুন।' });
+        patch(idx, { state: 'ready', error: data.message || 'Not possible right now. Please try again shortly.' });
       } else {
-        patch(idx, { state: 'failed', error: data.message || 'বুকিং করা যায়নি।' });
-        add({ role: 'model', text: `${data.message || 'বুকিং করা যায়নি।'}\nচাইলে অন্য সময় বা তারিখ বেছে নিন।` });
+        patch(idx, { state: 'failed', error: data.message || 'Booking failed.' });
+        add({ role: 'model', text: `${data.message || 'Booking failed.'}\nYou can choose another date or time.` });
       }
     } catch {
-      patch(idx, { state: 'ready', error: 'সার্ভারে যোগাযোগ করা যাচ্ছে না। ইন্টারনেট চেক করে আবার চেষ্টা করুন।' });
+      patch(idx, { state: 'ready', error: 'Cannot reach the server. Check your internet and try again.' });
     }
   }, []);
 
   const cancel = (idx) => {
     patch(idx, { state: 'cancelled' });
-    add({ role: 'model', text: 'ঠিক আছে, বুকিং বাতিল করা হয়েছে। আর কিছু জানতে চান?' });
+    add({ role: 'model', text: 'Okay, the booking has been cancelled. Anything else you would like to know?' });
   };
 
   const send = async (raw) => {
     const text = String(raw ?? input).trim();
     if (!text || loading) return;
     setInput('');
-    const history = ref.current.filter((m) => !m.local && m.text).slice(-10).map(({ role, text: t }) => ({ role, text: t })); // notun message add howar AGE
+    const history = ref.current.filter((m) => !m.local && m.text).slice(-10).map(({ role, text: t }) => ({ role, text: t })); // taken BEFORE adding the new message
     const pi = pendingIdx();
     add({ role: 'user', text });
 
-    // Pending card thakle "ha" / "na" likhei confirm/cancel (client e, AI er upor nirbhor na)
+    // With a pending card, "yes" / "no" is handled on the client, not by the AI
     if (pi >= 0 && YES.test(text)) return confirm(pi);
     if (pi >= 0 && NO.test(text)) return cancel(pi);
 
@@ -213,7 +212,7 @@ export default function ChatWidget() {
         body: JSON.stringify({ message: text, history })
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.success) throw new Error(data.message || 'এখন উত্তর দিতে পারছি না।');
+      if (!res.ok || !data.success) throw new Error(data.message || 'I cannot answer right now.');
       const actions = Array.isArray(data.actions) ? data.actions.slice(0, 3) : [];
       add({
         role: 'model', text: data.reply,
@@ -221,17 +220,17 @@ export default function ChatWidget() {
         booking: data.booking?.token ? { ...data.booking, state: 'ready' } : undefined,
         actions: actions.length ? actions : undefined
       });
-      // User explicitly "niye jao" bolle (auto=true) kichukkhon por page e jay
+      // Move to the page only if the user clearly asked (auto=true)
       const auto = actions.find((a) => a?.type === 'navigate' && a.auto === true);
       if (auto) setTimeout(() => go(auto.path), 900);
     } catch (e) {
-      add({ role: 'model', error: true, text: e.message || 'কিছু একটা সমস্যা হয়েছে। আবার চেষ্টা করুন।' });
+      add({ role: 'model', error: true, text: e.message || 'Something went wrong. Please try again.' });
     } finally {
       setLoading(false);
     }
   };
 
-  const bookDoctor = (d) => send(`${d.name} (${d.department}) এর অ্যাপয়েন্টমেন্ট নিতে চাই`);
+  const bookDoctor = (d) => send(`I want to book an appointment with ${d.name} (${d.department})`);
   const onKey = (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); send(); } };
   const reset = () => { setMessages([GREETING]); try { sessionStorage.removeItem(STORE_KEY); } catch { /* ignore */ } };
 
@@ -241,9 +240,9 @@ export default function ChatWidget() {
       {open && (
         <section className="lcc-panel" role="dialog" aria-label="AI Assistant">
           <header>
-            <div><b>Apollo Hospital AI Assistant</b><small>চিকিৎসা পরামর্শ নয় · তথ্য ও অ্যাপয়েন্টমেন্ট সহায়তা</small></div>
-            <button type="button" onClick={reset} aria-label="নতুন চ্যাট" title="নতুন চ্যাট">↺</button>
-            <button type="button" onClick={() => setOpen(false)} aria-label="বন্ধ করুন"><Icon name="x" size={18} /></button>
+            <div><b>Apollo Hospital AI Assistant</b><small>Not medical advice · Information and appointment help</small></div>
+            <button type="button" onClick={reset} aria-label="New chat" title="New chat">↺</button>
+            <button type="button" onClick={() => setOpen(false)} aria-label="Close"><Icon name="x" size={18} /></button>
           </header>
           <div className="lcc-msgs" aria-live="polite">
             {messages.map((m, i) => (
@@ -257,21 +256,21 @@ export default function ChatWidget() {
             {messages.length === 1 && !loading && (
               <div className="lcc-chips">{CHIPS.map((c) => <button key={c} type="button" onClick={() => send(c)}>{c}</button>)}</div>
             )}
-            {loading && <div className="lcc-row bot"><div className="lcc-bubble lcc-typing" aria-label="উত্তর লেখা হচ্ছে"><i /><i /><i /></div></div>}
+            {loading && <div className="lcc-row bot"><div className="lcc-bubble lcc-typing" aria-label="Typing"><i /><i /><i /></div></div>}
             <div ref={endRef} />
           </div>
           <footer>
             <div className="lcc-input">
-              <textarea ref={inputRef} rows={1} value={input} maxLength={600} placeholder="আপনার প্রশ্ন লিখুন…" onChange={(e) => setInput(e.target.value)} onKeyDown={onKey} aria-label="মেসেজ" />
-              <button type="button" onClick={() => send()} disabled={loading || !input.trim()} aria-label="পাঠান">
+              <textarea ref={inputRef} rows={1} value={input} maxLength={600} placeholder="Type your question…" onChange={(e) => setInput(e.target.value)} onKeyDown={onKey} aria-label="Message" />
+              <button type="button" onClick={() => send()} disabled={loading || !input.trim()} aria-label="Send">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4 21 12 3.4 3.6 3.3 10l12.6 2-12.6 2z" /></svg>
               </button>
             </div>
-            {SITE?.hotline ? <p className="lcc-sos">জরুরি অবস্থায় সরাসরি কল করুন: <a href={`tel:${SITE.hotline}`}>{SITE.hotline}</a></p> : null}
+            {SITE?.hotline ? <p className="lcc-sos">In an emergency, call directly: <a href={`tel:${SITE.hotline}`}>{SITE.hotline}</a></p> : null}
           </footer>
         </section>
       )}
-      <button type="button" className="lcc-fab" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="AI Assistant খুলুন">
+      <button type="button" className="lcc-fab" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Open AI Assistant">
         {!open && <span className="lcc-fab-l">AI Assistant</span>}
         <span className="lcc-fab-i"><Icon name={open ? 'x' : 'chat'} size={26} /></span>
       </button>
@@ -279,8 +278,8 @@ export default function ChatWidget() {
   );
 }
 
-// Rong/shape ek jayga theke bodlano jay: shudhu --lcc-* variable gulo change korun.
-// font-family: inherit, tai layout.js e deya site font-i chat e-o apply hoy.
+// Change colours and shapes through the --lcc-* variables.
+// font-family is inherited, so the site font from layout.js applies here too.
 const CSS = `
 .lcc-root{--lcc-brand:#1d4ed8;--lcc-brand-dark:#1e3a8a;--lcc-brand-soft:#eff6ff;--lcc-brand-line:#bfdbfe;--lcc-ink:#0f172a;--lcc-sub:#475569;--lcc-mute:#64748b;--lcc-line:#e2e8f0;--lcc-bg:#f8fafc;--lcc-danger:#dc2626;--lcc-ok:#15803d;
 position:fixed;right:18px;bottom:18px;z-index:9999;font-family:inherit;color:var(--lcc-ink)}
@@ -323,7 +322,7 @@ position:fixed;right:18px;bottom:18px;z-index:9999;font-family:inherit;color:var
 .lcc-book{background:#fff;border:2px solid var(--lcc-brand);border-radius:12px;padding:12px;width:100%;font-size:13px}
 .lcc-book h4{margin:0 0 8px;font-size:14px;color:var(--lcc-brand-dark)}
 .lcc-book dl{margin:0;display:grid;gap:4px}.lcc-book dl div{display:flex;gap:8px}
-.lcc-book dt{width:64px;color:var(--lcc-mute);flex:none}.lcc-book dd{margin:0;font-weight:600;word-break:break-word}
+.lcc-book dt{width:80px;color:var(--lcc-mute);flex:none}.lcc-book dd{margin:0;font-weight:600;word-break:break-word}
 .lcc-book-btns{display:flex;gap:8px;margin-top:12px}
 .lcc-book-btns button{flex:1;border-radius:8px;padding:9px;font-size:14px;font-weight:600;cursor:pointer;border:1px solid #cbd5e1;background:#fff;color:#334155}
 .lcc-book-btns .lcc-yes{background:#16a34a;border-color:#16a34a;color:#fff}

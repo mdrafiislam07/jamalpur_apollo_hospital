@@ -35,7 +35,7 @@ export default function Admin() {
   const reqId = useRef(0);
   const docFormRef = useRef(null);
 
-  useEffect(() => { if (ready && (!user || user.role !== 'admin')) router.replace('/login'); }, [ready, user, router]);
+  useEffect(() => { if (ready && (!user || user.role !== 'admin')) router.replace('/'); }, [ready, user, router]);
 
   const load = useCallback(async () => {
     if (!token) return;

@@ -8,7 +8,6 @@ const Svg = ({ children, size = 18 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{children}</svg>
 );
 export const MailSvg = () => <Svg size={19}><rect x="3" y="5" width="18" height="14" rx="3" /><path d="M3.5 7.5l8.5 6 8.5-6" /></Svg>;
-const UserSvg = () => <Svg size={19}><circle cx="12" cy="8" r="4" /><path d="M4.5 20c.8-3.6 3.9-5.5 7.5-5.5s6.7 1.9 7.5 5.5" /></Svg>;
 const GridSvg = () => <Svg><rect x="3.5" y="3.5" width="7" height="7" rx="2" /><rect x="13.5" y="3.5" width="7" height="7" rx="2" /><rect x="3.5" y="13.5" width="7" height="7" rx="2" /><rect x="13.5" y="13.5" width="7" height="7" rx="2" /></Svg>;
 const CalSvg = () => <Svg><rect x="3.5" y="5" width="17" height="15.5" rx="3" /><path d="M8 3v4M16 3v4M3.5 10h17" /></Svg>;
 const LogoutSvg = () => <Svg><path d="M15 4h2.5A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5H15M10 16l-4-4 4-4M6 12h10" /></Svg>;
@@ -21,7 +20,7 @@ export function ContactBtn() {
   return <Link href="/contact" className="hd-ico-btn hd-contact" aria-label="Contact us" data-tip="Contact us"><MailSvg /></Link>;
 }
 
-// Account: login na thakle "Sign in" pill, thakle avatar chip + dropdown (Dashboard / Appointment / Log out)
+// Account: login thakle avatar chip + dropdown (Dashboard / Appointment / Log out)
 export default function UserMenu() {
   const { user, logout } = useAuth() || {};
   const [open, setOpen] = useState(false);
@@ -37,14 +36,8 @@ export default function UserMenu() {
     return () => { document.removeEventListener('mousedown', down); document.removeEventListener('touchstart', down); document.removeEventListener('keydown', key); };
   }, [open]);
 
-  if (!user) {
-    return (
-      <Link className="um-signin" href="/login" aria-label="Sign in">
-        <span className="um-signin-ic"><UserSvg /></span>
-        <span className="um-signin-t">Sign in</span>
-      </Link>
-    );
-  }
+  // login na thakle header e kono account button dekhabe na
+  if (!user) return null;
 
   const admin = user.role === 'admin';
   const init = initials(user.name);
@@ -69,9 +62,11 @@ export default function UserMenu() {
             {admin && <span className="um-badge">Admin</span>}
           </div>
 
-          <Link role="menuitem" className="um-item" href={admin ? '/admin' : '/dashboard'}>
-            <span className="um-ii"><GridSvg /></span>{admin ? 'Admin dashboard' : 'My dashboard'}
-          </Link>
+          {admin && (
+            <Link role="menuitem" className="um-item" href="/admin">
+              <span className="um-ii"><GridSvg /></span>Admin dashboard
+            </Link>
+          )}
           <Link role="menuitem" className="um-item" href="/appointment">
             <span className="um-ii"><CalSvg /></span>Book appointment
           </Link>

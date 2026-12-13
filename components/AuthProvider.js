@@ -28,7 +28,6 @@ export default function AuthProvider({ children }) {
     localStorage.removeItem('marh_token'); localStorage.removeItem('marh_user');
   }, []);
   const login = async (email, password) => { const d = await api('/auth/login', { method: 'POST', body: { email, password } }); save(d.token, d.user); return d.user; };
-  const register = async (body) => { const d = await api('/auth/register', { method: 'POST', body }); save(d.token, d.user); return d.user; };
 
-  return <Ctx.Provider value={{ user, token, ready, login, register, logout }}>{children}</Ctx.Provider>;
+  return <Ctx.Provider value={{ user, token, ready, login, logout }}>{children}</Ctx.Provider>;
 }

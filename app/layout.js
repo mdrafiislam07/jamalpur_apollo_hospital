@@ -11,7 +11,6 @@ export const dynamic = 'force-dynamic';
 export const metadata = {
   title: { default: 'Apollo Hospital | Jamalpur', template: '%s | Apollo Hospital' },
   description: '250-bed tertiary care hospital in Jamalpur. Doctor appointment, emergency, ambulance, checkup packages and more. Hotline 10622.',
-  icons: { icon: '/favicon.svg' }
 };
 
 // Mobile browser bar color: admin > Footer > "Mobile browser bar color" theke ashe (na thakle default blue)

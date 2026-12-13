@@ -119,9 +119,7 @@ export default function HeaderClient({ site, nav = NAV }) {
             {callTel && <a className="btn btn-primary" href={`tel:${callTel}`}>Call {callNo}</a>}
             <Link className="btn btn-light" href="/appointment">Doctor Appointment</Link>
             <Link className="btn btn-light" href="/contact">Contact us</Link>
-            {user
-              ? <button type="button" className="btn btn-light" onClick={logout}>Log out</button>
-              : <Link className="btn btn-light" href="/login">Sign in</Link>}
+            {user && <button type="button" className="btn btn-light" onClick={logout}>Log out</button>}
           </li>
         </ul>
       </nav>
