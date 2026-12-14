@@ -7,6 +7,7 @@ import { Alert, Field } from './Ui';
 import { SPECIALTIES } from '@/lib/data';
 import { useBotGuard } from './BotGuard';
 import { waLinkWithText } from '@/lib/whatsapp';
+import { rowsOf, daysLabel } from '@/lib/schedule';
 
 export default function BookingForm({ waBase = '' }) {
   const sp = useSearchParams();
@@ -36,6 +37,7 @@ export default function BookingForm({ waBase = '' }) {
 
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
   const selected = doctors.find((d) => d._id === doctor);
+  const noSchedule = selected && rowsOf(selected).length === 0;
 
   const submit = async (e) => {
     e.preventDefault(); setErr('');
@@ -115,7 +117,7 @@ export default function BookingForm({ waBase = '' }) {
           {doctors.map((d) => <option key={d._id} value={d._id}>{d.name} — {d.department}</option>)}
         </select>
       </Field>
-      <Field label="Date *" hint={selected?.days?.length ? `Doctor sits: ${selected.days.join(', ')}` : ''}>
+      <Field label="Date *" hint={noSchedule ? 'No schedule available at this time' : selected ? rowsOf(selected).map((r) => daysLabel(r.days)).join(', ') : ''}>
         <input type="date" min={today} value={date} onChange={(e) => setDate(e.target.value)} required />
       </Field>
 
@@ -134,7 +136,7 @@ export default function BookingForm({ waBase = '' }) {
       </Field>
       <Field label="Problem / reason"><textarea rows={3} maxLength={500} value={f.reason} onChange={set('reason')} /></Field>
       {bot.field}
-      <button className="btn btn-primary btn-lg full" disabled={busy}>{busy ? 'Submitting…' : 'Confirm appointment'}</button>
+      <button className="btn btn-primary btn-lg full" disabled={busy || noSchedule}>{busy ? 'Submitting…' : 'Confirm appointment'}</button>
     </form>
   );
 }

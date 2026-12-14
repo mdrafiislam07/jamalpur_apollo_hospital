@@ -6,6 +6,7 @@ import SectionTitle from '@/components/SectionTitle';
 import { serverGet } from '@/lib/api';
 import { getSettings } from '@/lib/content';
 import { cld } from '@/lib/img';
+import { rowsOf, daysLabel } from '@/lib/schedule';
 import '@/styles/doctors.css';
 
 export const revalidate = 60;
@@ -83,16 +84,15 @@ export default async function DoctorProfile({ params }) {
             <div className="dp-stats">
               <div className="dp-stat"><small>Department</small><b>{d.department}</b></div>
               {d.fee > 0 && <div className="dp-stat"><small>Consultation Fee</small><b>৳{d.fee}</b></div>}
-              <div className="dp-stat"><small>Visiting Time</small><b>{d.startTime ? `${t12(d.startTime)} – ${t12(d.endTime)}` : '—'}</b></div>
               {d.experience && <div className="dp-stat"><small>Experience</small><b>{d.experience}</b></div>}
             </div>
 
-            {d.days?.length > 0 && <div className="dp-days-box">
-              <h2 className="dp-h">Visiting Days</h2>
-              <div className="dp-days">
-                {DAYS.map((x) => <span key={x} className={`dp-day ${d.days?.includes(x) ? 'on' : ''}`}>{x}</span>)}
-              </div>
-            </div>}
+            <div className="dp-days-box">
+              <h2 className="dp-h">Chamber Schedule</h2>
+              {rowsOf(d).length === 0
+                ? <p className="dc-none">No schedule available at this time</p>
+                : <ul className="dp-list">{rowsOf(d).map((r, i) => <li key={i}><b>{daysLabel(r.days)}</b>{t12(r.start)} – {t12(r.end)}</li>)}</ul>}
+            </div>
 
             {(about || spec.length > 0) && <div className="dp-cols">
               {about && <section>

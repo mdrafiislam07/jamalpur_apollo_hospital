@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useAuth } from '@/components/AuthProvider';
 import { api } from '@/lib/api';
 import { cld } from '@/lib/img';
+import { rowsOf } from '@/lib/schedule';
 import { Alert, Field, PageHero } from '@/components/Ui';
 import ImageUpload from '@/components/ImageUpload';
 import SettingsEditor from '@/components/admin/SettingsEditor';
@@ -14,12 +15,13 @@ import PackagesManager from '@/components/admin/PackagesManager';
 import MenuEditor from '@/components/admin/MenuEditor';
 import FooterEditor from '@/components/admin/FooterEditor';
 import PatientAdmin from '@/components/admin/PatientAdmin';
+import ScheduleEditor from '@/components/admin/ScheduleEditor';
 
 const TABS = ['Overview', 'Appointments', 'Ambulance', 'Messages', 'Doctors', 'News', 'Media', 'Packages', 'Patient Info', 'Settings', 'Pages', 'About Data', 'Banners', 'Menu', 'Footer'];
 const SELF_LOADING = ['Settings', 'Pages', 'About Data', 'Banners', 'Packages', 'Patient Info', 'Menu', 'Footer'];   // ei tab gulo nijer data nije load kore
 const DAYS = ['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
 const PLACEMENTS = [['gallery', 'Gallery'], ['about', 'Home – About section'], ['technology', 'Home – Technology section'], ['news', 'Home – News section']];
-const blank = { days: [], placement: 'gallery' };
+const blank = { days: [], placement: 'gallery', schedule: [{ days: [], start: '09:00', end: '17:00' }] };
 const lines = (t) => String(t || '').split('\n').map((x) => x.trim()).filter(Boolean);
 
 export default function Admin() {
@@ -69,7 +71,8 @@ export default function Admin() {
       name: d.name || '', nameBn: d.nameBn || '', department: d.department || '', designation: d.designation || '',
       degrees: d.degrees || '', experience: d.experience || '', fee: d.fee ?? '',
       startTime: d.startTime || '09:00', endTime: d.endTime || '17:00',
-      specialties: (d.specialties || []).join('\n'), about: d.about || '', days: d.days || [], placement: 'gallery'
+      specialties: (d.specialties || []).join('\n'), about: d.about || '', days: d.days || [], placement: 'gallery',
+      schedule: rowsOf(d),
     });
     setImg(d.photo ? { url: d.photo, publicId: d.photoPublicId } : null);
     setTimeout(() => docFormRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
@@ -86,7 +89,7 @@ export default function Admin() {
       const body = {
         name: form.name, department: form.department, nameBn: form.nameBn || '', designation: form.designation || '',
         degrees: form.degrees || '', experience: form.experience || '', about: form.about || '', specialties: specs,
-        fee: feeVal, days: form.days, ...times,
+        fee: feeVal, schedule: form.schedule,
         photo: img?.url ?? null, photoPublicId: img?.publicId ?? null
       };
       act(() => api(`/doctors/${editId}`, { method: 'PUT', token, body }), 'Doctor update hoyeche');
@@ -94,7 +97,7 @@ export default function Admin() {
       const body = {
         name: form.name, nameBn: form.nameBn || undefined, department: form.department, designation: form.designation || undefined,
         degrees: form.degrees || undefined, experience: form.experience || undefined, about: form.about || undefined,
-        specialties: specs.length ? specs : undefined, fee: feeVal ?? undefined, days: form.days, ...times,
+        specialties: specs.length ? specs : undefined, fee: feeVal ?? undefined, schedule: form.schedule,
         photo: img?.url, photoPublicId: img?.publicId
       };
       act(() => api('/doctors', { method: 'POST', token, body }), 'Doctor add hoyeche');
@@ -176,11 +179,9 @@ export default function Admin() {
               <Field label="Degrees"><input value={form.degrees || ''} onChange={set('degrees')} /></Field>
               <Field label="Experience" hint="e.g. 23+ years"><input value={form.experience || ''} onChange={set('experience')} /></Field>
               <Field label="Fee (৳)" hint="Khali rakhle site e fee dekhabe na"><input type="number" min="0" value={form.fee ?? ''} onChange={set('fee')} /></Field>
-              <Field label="Start"><input type="time" value={form.startTime || '09:00'} onChange={set('startTime')} /></Field>
-              <Field label="End"><input type="time" value={form.endTime || '17:00'} onChange={set('endTime')} /></Field>
               <div className="full"><Field label="Specialized in" hint="Prottek line e ekta (doctor profile page e dekhabe)"><textarea rows={4} value={form.specialties || ''} onChange={set('specialties')} placeholder={'Skin & VD Specialist\nSkin Disease'} /></Field></div>
               <div className="full"><Field label="About doctor" hint="Doctor profile page e dekhabe. Paragraph alada korte majhe faka line din"><textarea rows={6} value={form.about || ''} onChange={set('about')} /></Field></div>
-              <div className="field full"><span>Visiting days</span><div className="chips">{DAYS.map((d) => <button type="button" key={d} className={`chip-btn ${form.days.includes(d) ? 'on' : ''}`} onClick={() => toggleDay(d)}>{d}</button>)}</div></div>
+              <ScheduleEditor value={form.schedule || []} onChange={(schedule) => setForm({ ...form, schedule })} />
               <button className="btn btn-primary btn-lg full">{editId ? 'Update doctor' : 'Add doctor'}</button>
             </form>
             {Array.isArray(data) && <div className="admin-list">{data.map((d) => (
