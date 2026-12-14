@@ -64,61 +64,61 @@
       "group": "about",
       "slug": "vision-and-values",
       "title": "Vision & Values",
-      "desc": "Amader lokkho Jamalpur o Mymensingh er manushke sohojolobhho, unnoto o bishwamaner shasthyoseba deya.",
+      "desc": "Our goal is to provide the people of Jamalpur and Mymensingh with accessible, advanced, world-class healthcare.",
       "order": 0,
       "showInMenu": true,
       "published": true,
-      "content": "<p>Amader lokkho Jamalpur o Mymensingh er manushke sohojolobhho, unnoto o bishwamaner shasthyoseba deya.</p><ul><li>Patient-centered care</li><li>Integrity &amp; transparency</li><li>Continuous learning</li><li>Respect for every patient</li></ul>"
+      "content": "<p>Our goal is to provide the people of Jamalpur and Mymensingh with accessible, advanced, world-class healthcare.</p><ul><li>Patient-centered care</li><li>Integrity &amp; transparency</li><li>Continuous learning</li><li>Respect for every patient</li></ul>"
     },
     {
       "group": "about",
       "slug": "patient-safety-initiatives",
       "title": "Patient Safety Initiatives",
-      "desc": "Rogir nirapotta amader prothom ordhikar. Prottek bibhage standard safety protocol follow kora hoy.",
+      "desc": "Patient safety is our top priority. Standard safety protocols are followed in every department.",
       "order": 1,
       "showInMenu": true,
       "published": true,
-      "content": "<p>Rogir nirapotta amader prothom ordhikar. Prottek bibhage standard safety protocol follow kora hoy.</p><ul><li>Patient identification protocol</li><li>Safe surgery checklist</li><li>Medication safety</li><li>Fall &amp; infection prevention</li></ul>"
+      "content": "<p>Patient safety is our top priority. Standard safety protocols are followed in every department.</p><ul><li>Patient identification protocol</li><li>Safe surgery checklist</li><li>Medication safety</li><li>Fall &amp; infection prevention</li></ul>"
     },
     {
       "group": "about",
       "slug": "hand-hygiene",
       "title": "Hand Hygiene",
-      "desc": "Hospital-acquired infection kamate hand hygiene guideline kothorbhabe mene chola hoy.",
+      "desc": "Hand hygiene guidelines are strictly followed to reduce hospital-acquired infections.",
       "order": 2,
       "showInMenu": true,
       "published": true,
-      "content": "<p>Hospital-acquired infection kamate hand hygiene guideline kothorbhabe mene chola hoy.</p><ul><li>Alcohol-based sanitizer every ward e</li><li>Staff training &amp; audit</li><li>WHO 5 moments of hand hygiene</li><li>Visitor der jonno sanitizer point</li></ul>"
+      "content": "<p>Hand hygiene guidelines are strictly followed to reduce hospital-acquired infections.</p><ul><li>Alcohol-based sanitizer in every ward</li><li>Staff training &amp; audit</li><li>WHO 5 Moments of Hand Hygiene</li><li>Sanitizer points for visitors</li></ul>"
     },
     {
       "group": "about",
       "slug": "quality-improvement-plan",
       "title": "Quality Improvement Plan",
-      "desc": "Niyomito audit, feedback o data-driven unnoyoner maddhome seba-r man baranor porikolpona.",
+      "desc": "A plan to improve the quality of care through regular audits, feedback and data-driven improvement.",
       "order": 3,
       "showInMenu": true,
       "published": true,
-      "content": "<p>Niyomito audit, feedback o data-driven unnoyoner maddhome seba-r man baranor porikolpona.</p><ul><li>Patient feedback review</li><li>Clinical audit</li><li>Staff capacity building</li><li>Quarterly quality report</li></ul>"
+      "content": "<p>A plan to improve the quality of care through regular audits, feedback and data-driven improvement.</p><ul><li>Patient feedback review</li><li>Clinical audit</li><li>Staff capacity building</li><li>Quarterly quality report</li></ul>"
     },
     {
       "group": "services",
       "slug": "emergency",
       "title": "Emergency",
-      "desc": "Trauma, cardiac o onyanyo joruri obosthar jonno prosto emergency department.",
+      "desc": "A dedicated emergency department for trauma, cardiac and other critical conditions.",
       "order": 0,
       "showInMenu": true,
       "published": true,
-      "content": "<p>Trauma, cardiac o onyanyo joruri obosthar jonno prosto emergency department.</p><ul><li>Trauma &amp; accident care</li><li>Cardiac emergency</li><li>Resuscitation facilities</li><li>Emergency hotline: +880 1608-100008</li></ul>"
+      "content": "<p>A dedicated emergency department for trauma, cardiac and other critical conditions.</p><ul><li>Trauma &amp; accident care</li><li>Cardiac emergency</li><li>Resuscitation facilities</li><li>Emergency hotline: +880 1608-100008</li></ul>"
     },
     {
       "group": "services",
       "slug": "ambulance-service",
       "title": "Ambulance Service",
-      "desc": "Joruri obosthay rogi ke druto hospital e ane dewar jonno ambulance seba.",
+      "desc": "Ambulance service to bring patients to the hospital quickly in an emergency.",
       "order": 1,
       "showInMenu": true,
       "published": true,
-      "content": "<p>Joruri obosthay rogi ke druto hospital e ane dewar jonno ambulance seba.</p><ul><li>Basic &amp; ICU ambulance</li><li>Online ambulance request</li><li>Call: +880 1608-100008</li></ul>"
+      "content": "<p>Ambulance service to bring patients to the hospital quickly in an emergency.</p><ul><li>Basic &amp; ICU ambulance</li><li>Online ambulance request</li><li>Call: +880 1608-100008</li></ul>"
     },
     {
       "group": "services",
@@ -134,161 +134,161 @@
       "group": "services",
       "slug": "lab",
       "title": "LAB",
-      "desc": "Adhunik pathology o diagnostic lab; shothik report druto.",
+      "desc": "A modern pathology and diagnostic laboratory delivering accurate reports promptly.",
       "order": 3,
       "showInMenu": true,
       "published": true,
-      "content": "<p>Adhunik pathology o diagnostic lab; shothik report druto.</p><ul><li>Haematology &amp; biochemistry</li><li>Microbiology</li><li>FNAC &amp; biopsy</li><li>Home sample collection</li></ul>"
+      "content": "<p>A modern pathology and diagnostic laboratory delivering accurate reports promptly.</p><ul><li>Haematology &amp; biochemistry</li><li>Microbiology</li><li>FNAC &amp; biopsy</li><li>Home sample collection</li></ul>"
     },
     {
       "group": "services",
       "slug": "ipd",
       "title": "IPD",
-      "desc": "Admitted rogider jonno aram-dayok cabin o ward.",
+      "desc": "Comfortable cabins and wards for admitted patients.",
       "order": 4,
       "showInMenu": true,
       "published": true,
-      "content": "<p>Admitted rogider jonno aram-dayok cabin o ward.</p><ul><li>General ward &amp; cabin</li><li>ICU, NICU, CCU, HDU</li><li>Attendant accommodation</li></ul>"
+      "content": "<p>Comfortable cabins and wards for admitted patients.</p><ul><li>General ward &amp; cabin</li><li>ICU, NICU, CCU, HDU</li><li>Attendant accommodation</li></ul>"
     },
     {
       "group": "services",
       "slug": "opd",
       "title": "OPD",
-      "desc": "20 ti OPD room e visiting doctor o consultant der poramorsho.",
+      "desc": "Consultations with visiting doctors and consultants across 20 OPD rooms.",
       "order": 5,
       "showInMenu": true,
       "published": true,
-      "content": "<p>20 ti OPD room e visiting doctor o consultant der poramorsho.</p><ul><li>Specialist consultation</li><li>Online appointment</li><li>Follow-up visit</li></ul>"
+      "content": "<p>Consultations with visiting doctors and consultants across 20 OPD rooms.</p><ul><li>Specialist consultation</li><li>Online appointment</li><li>Follow-up visit</li></ul>"
     },
     {
       "group": "services",
       "slug": "vaccination",
       "title": "Vaccination",
-      "desc": "Shishu o boyoshko der jonno protishedhok teeka.",
+      "desc": "Preventive vaccines for children and adults.",
       "order": 6,
       "showInMenu": true,
       "published": true,
-      "content": "<p>Shishu o boyoshko der jonno protishedhok teeka.</p><ul><li>Child immunization</li><li>Adult vaccines</li><li>Vaccination card</li></ul>"
+      "content": "<p>Preventive vaccines for children and adults.</p><ul><li>Child immunization</li><li>Adult vaccines</li><li>Vaccination card</li></ul>"
     },
     {
       "group": "services",
       "slug": "pharmacy",
       "title": "Pharmacy",
-      "desc": "Hospital pharmacy te proyojoniyo oshudh pawa jay.",
+      "desc": "Essential medicines are available at the hospital pharmacy.",
       "order": 7,
       "showInMenu": true,
       "published": true,
-      "content": "<p>Hospital pharmacy te proyojoniyo oshudh pawa jay.</p><ul><li>Genuine medicines</li><li>Prescription fulfilment</li><li>Inpatient medicine supply</li></ul>"
+      "content": "<p>Essential medicines are available at the hospital pharmacy.</p><ul><li>Genuine medicines</li><li>Prescription fulfilment</li><li>Inpatient medicine supply</li></ul>"
     },
     {
       "group": "services",
       "slug": "food-and-beverage",
       "title": "Food & beverage",
-      "desc": "Rogir jonno pushti-gun shompanno, porishkar khabar (Dietary Service).",
+      "desc": "Nutritious and hygienic meals for patients (Dietary Service).",
       "order": 8,
       "showInMenu": true,
       "published": true,
-      "content": "<p>Rogir jonno pushti-gun shompanno, porishkar khabar (Dietary Service).</p><ul><li>Dietitian-planned menu</li><li>Hygienic kitchen</li><li>Special diet for patients</li></ul>"
+      "content": "<p>Nutritious and hygienic meals for patients (Dietary Service).</p><ul><li>Dietitian-planned menu</li><li>Hygienic kitchen</li><li>Special diet for patients</li></ul>"
     },
     {
       "group": "services",
       "slug": "housekeeping-and-laundry",
       "title": "Housekeeping & Laundry",
-      "desc": "Hospital poribesh porishkar o infection-mukto rakhar jonno housekeeping seba.",
+      "desc": "Housekeeping services that keep the hospital environment clean and infection-free.",
       "order": 9,
       "showInMenu": true,
       "published": true,
-      "content": "<p>Hospital poribesh porishkar o infection-mukto rakhar jonno housekeeping seba.</p><ul><li>Daily cleaning</li><li>Clinical laundry</li><li>Waste management</li></ul>"
+      "content": "<p>Housekeeping services that keep the hospital environment clean and infection-free.</p><ul><li>Daily cleaning</li><li>Clinical laundry</li><li>Waste management</li></ul>"
     },
     {
       "group": "services",
       "slug": "accommodation-for-attendants",
       "title": "Accommodation For Attendants",
-      "desc": "Rogir attendant der jonno thakar byabostha.",
+      "desc": "Accommodation arrangements for patients' attendants.",
       "order": 10,
       "showInMenu": true,
       "published": true,
-      "content": "<p>Rogir attendant der jonno thakar byabostha.</p><ul><li>Comfortable waiting area</li><li>Prayer room</li><li>Cafeteria access</li></ul>"
+      "content": "<p>Accommodation arrangements for patients' attendants.</p><ul><li>Comfortable waiting area</li><li>Prayer room</li><li>Cafeteria access</li></ul>"
     },
     {
       "group": "services",
       "slug": "birth-certificate",
       "title": "Birth Certificate",
-      "desc": "Hospital e jonmo neya shishu der birth certificate shohayota.",
+      "desc": "Assistance with birth certificates for babies born at the hospital.",
       "order": 11,
       "showInMenu": true,
       "published": true,
-      "content": "<p>Hospital e jonmo neya shishu der birth certificate shohayota.</p><ul><li>Required documents list</li><li>Admission desk e jogajog</li><li>Hotline: 10622</li></ul>"
+      "content": "<p>Assistance with birth certificates for babies born at the hospital.</p><ul><li>Required documents list</li><li>Contact the Admission Desk</li><li>Hotline: 10622</li></ul>"
     },
     {
       "group": "services",
       "slug": "death-certificate",
       "title": "Death Certificate",
-      "desc": "Hospital e mrittur khetre death certificate prodan prokriya.",
+      "desc": "The process for obtaining a death certificate when a death occurs at the hospital.",
       "order": 12,
       "showInMenu": true,
       "published": true,
-      "content": "<p>Hospital e mrittur khetre death certificate prodan prokriya.</p><ul><li>Required documents list</li><li>Admission desk e jogajog</li><li>Hotline: 10622</li></ul>"
+      "content": "<p>The process for obtaining a death certificate when a death occurs at the hospital.</p><ul><li>Required documents list</li><li>Contact the Admission Desk</li><li>Hotline: 10622</li></ul>"
     },
     {
       "group": "admission",
       "slug": "bed-and-room-categories",
       "title": "Bed & Room Categories",
-      "desc": "Bibhinno budget o proyojon onujayi general bed, cabin o VIP cabin.",
+      "desc": "General beds, cabins and VIP cabins to suit different budgets and needs.",
       "order": 0,
       "showInMenu": true,
       "published": true,
-      "content": "<p>Bibhinno budget o proyojon onujayi general bed, cabin o VIP cabin.</p><ul><li>General ward bed</li><li>Shared cabin</li><li>Single cabin</li><li>ICU / NICU / HDU</li></ul>"
+      "content": "<p>General beds, cabins and VIP cabins to suit different budgets and needs.</p><ul><li>General ward bed</li><li>Shared cabin</li><li>Single cabin</li><li>ICU / NICU / HDU</li></ul>"
     },
     {
       "group": "admission",
       "slug": "admission-desk",
       "title": "Admission Desk",
-      "desc": "Admission er jonno admission desk e jogajog korun.",
+      "desc": "Contact the Admission Desk to arrange an admission.",
       "order": 1,
       "showInMenu": true,
       "published": true,
-      "content": "<p>Admission er jonno admission desk e jogajog korun.</p><ul><li>Doctor er admission advice</li><li>NID / identity document</li><li>Admission form fill-up</li></ul>"
+      "content": "<p>Contact the Admission Desk to arrange an admission.</p><ul><li>Doctor's admission advice</li><li>NID / identity document</li><li>Admission form completion</li></ul>"
     },
     {
       "group": "admission",
       "slug": "admission-time",
       "title": "Admission time",
-      "desc": "Admission o discharge shomoy shomporke jante hotline e call korun.",
+      "desc": "Call the hotline for information on admission and discharge times.",
       "order": 2,
       "showInMenu": true,
       "published": true,
-      "content": "<p>Admission o discharge shomoy shomporke jante hotline e call korun.</p><ul><li>Emergency admission: shob shomoy</li><li>Hotline: 10622</li></ul>"
+      "content": "<p>Call the hotline for information on admission and discharge times.</p><ul><li>Emergency admission: available 24/7</li><li>Hotline: 10622</li></ul>"
     },
     {
       "group": "admission",
       "slug": "privacy",
       "title": "Privacy",
-      "desc": "Rogir byaktigoto o chikitsa tothyo shompurno gopon rakha hoy.",
+      "desc": "Patients' personal and medical information is kept strictly confidential.",
       "order": 3,
       "showInMenu": true,
       "published": true,
-      "content": "<p>Rogir byaktigoto o chikitsa tothyo shompurno gopon rakha hoy.</p><ul><li>Confidential medical records</li><li>Patient consent</li><li>Visitor policy</li></ul>"
+      "content": "<p>Patients' personal and medical information is kept strictly confidential.</p><ul><li>Confidential medical records</li><li>Patient consent</li><li>Visitor policy</li></ul>"
     },
     {
       "group": "admission",
       "slug": "accreditation",
       "title": "Accreditation",
-      "desc": "Hospital er license, accreditation o quality certification shomporkito tothyo.",
+      "desc": "Information on the hospital's licenses, accreditation and quality certifications.",
       "order": 4,
       "showInMenu": true,
       "published": true,
-      "content": "<p>Hospital er license, accreditation o quality certification shomporkito tothyo.</p><ul><li>DGHS registration</li><li>Quality standards</li><li>Part of United Healthcare Services Ltd.</li></ul>"
+      "content": "<p>Information on the hospital's licenses, accreditation and quality certifications.</p><ul><li>DGHS registration</li><li>Quality standards</li><li>Part of United Healthcare Services Ltd.</li></ul>"
     },
     {
       "group": "admission",
       "slug": "billing-and-payment",
       "title": "Billing & Payment",
-      "desc": "Shoch ho billing; cash, card o mobile banking e payment.",
+      "desc": "Transparent billing, with payment by cash, card or mobile banking.",
       "order": 5,
       "showInMenu": true,
       "published": true,
-      "content": "<p>Shoch ho billing; cash, card o mobile banking e payment.</p><ul><li>Itemised bill</li><li>Cash / Card / MFS</li><li>Corporate &amp; insurance support</li></ul>"
+      "content": "<p>Transparent billing, with payment by cash, card or mobile banking.</p><ul><li>Itemised bill</li><li>Cash / Card / MFS</li><li>Corporate &amp; insurance support</li></ul>"
     }
   ],
   "menu": [
