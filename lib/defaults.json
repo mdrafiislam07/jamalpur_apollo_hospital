@@ -64,231 +64,231 @@
       "group": "about",
       "slug": "vision-and-values",
       "title": "Vision & Values",
-      "desc": "Our goal is to provide the people of Jamalpur and Mymensingh with accessible, advanced, world-class healthcare.",
+      "desc": "Our commitment to accessible, advanced and compassionate healthcare for the people of Jamalpur, Mymensingh and the surrounding districts.",
       "order": 0,
       "showInMenu": true,
       "published": true,
-      "content": "<p>Our goal is to provide the people of Jamalpur and Mymensingh with accessible, advanced, world-class healthcare.</p><ul><li>Patient-centered care</li><li>Integrity &amp; transparency</li><li>Continuous learning</li><li>Respect for every patient</li></ul>"
+      "content": "<p>Apollo Hospital was established to bring advanced, dependable and affordable healthcare closer to the people of Jamalpur, Mymensingh and the surrounding districts, so that families no longer need to travel long distances for quality treatment. As a 250-bed tertiary care hospital and a sister concern of United Healthcare Services Ltd., we bring together experienced clinicians, modern diagnostics and a patient-first culture under one roof.</p><h2>Our Vision</h2><p>To be the most trusted healthcare institution in the region, recognised for clinical excellence, ethical practice and compassionate service.</p><h2>Our Mission</h2><ul><li>Deliver accessible, high-quality and evidence-based care to every patient.</li><li>Invest continuously in skilled professionals, modern equipment and safe clinical processes.</li><li>Keep treatment affordable through transparent pricing and flexible payment options.</li><li>Serve the community through emergency readiness, preventive care and health education.</li></ul><h2>Our Core Values</h2><ul><li><strong>Patient-centred care:</strong> Every decision begins with the needs, comfort and dignity of the patient and their family.</li><li><strong>Integrity and transparency:</strong> We communicate honestly about diagnoses, treatment options and costs.</li><li><strong>Continuous learning:</strong> We train our teams regularly and adopt proven advances in medicine and technology.</li><li><strong>Respect for every patient:</strong> We treat everyone equally, regardless of age, gender, religion or social background.</li><li><strong>Teamwork and accountability:</strong> Doctors, nurses, technologists and support staff work together and take responsibility for outcomes.</li></ul><h2>Our Promise</h2><p>Whether you visit us for a routine consultation, a diagnostic test or an emergency, you can expect a respectful welcome, clear communication and care that follows recognised clinical standards.</p>"
     },
     {
       "group": "about",
       "slug": "patient-safety-initiatives",
       "title": "Patient Safety Initiatives",
-      "desc": "Patient safety is our top priority. Standard safety protocols are followed in every department.",
+      "desc": "Standardised safety protocols in every department to protect patients from avoidable harm, from admission through discharge.",
       "order": 1,
       "showInMenu": true,
       "published": true,
-      "content": "<p>Patient safety is our top priority. Standard safety protocols are followed in every department.</p><ul><li>Patient identification protocol</li><li>Safe surgery checklist</li><li>Medication safety</li><li>Fall &amp; infection prevention</li></ul>"
+      "content": "<p>Patient safety is the foundation of everything we do. Every department follows standard operating procedures designed to prevent errors, reduce risk and respond quickly when something does not go as planned. Our teams are trained to speak up, double-check critical steps and learn from every incident.</p><h2>Our Safety Framework</h2><ul><li><strong>Patient identification protocol:</strong> Patients are verified using at least two identifiers before any procedure, medication, blood sample or transfusion.</li><li><strong>Safe surgery checklist:</strong> A surgical safety checklist is completed before anaesthesia, before incision and before the patient leaves the operating theatre.</li><li><strong>Medication safety:</strong> Prescriptions are verified, medicines are clearly labelled, and high-risk drugs receive an additional independent check.</li><li><strong>Fall prevention:</strong> At-risk patients are identified on admission and supported with bed rails, assisted mobility and a safe ward environment.</li><li><strong>Infection prevention and control:</strong> Hand hygiene, isolation precautions, sterilisation and safe waste handling are monitored in every unit.</li><li><strong>Clear handover communication:</strong> Structured handovers between shifts and departments ensure that critical information is never lost.</li><li><strong>Incident reporting and learning:</strong> Staff are encouraged to report incidents and near misses so that causes can be reviewed and prevented from recurring.</li></ul><h2>How Patients and Families Can Help</h2><ul><li>Confirm your name and date of birth whenever staff ask, and wear your identification band at all times.</li><li>Tell your doctor and nurse about all allergies, current medicines and past medical conditions.</li><li>Ask questions about your diagnosis, medicines and procedures until you fully understand them.</li><li>Ask staff whether they have cleaned their hands before they examine you.</li><li>Report any concern about your care or safety to the nurse in charge straight away.</li></ul><h2>Raising a Safety Concern</h2><p>If you feel that something is unsafe, please tell the nurse in charge or contact the reception desk. Every concern is taken seriously and reviewed by the hospital management.</p>"
     },
     {
       "group": "about",
       "slug": "hand-hygiene",
       "title": "Hand Hygiene",
-      "desc": "Hand hygiene guidelines are strictly followed to reduce hospital-acquired infections.",
+      "desc": "Strict hand hygiene practice across all wards and units to reduce hospital-acquired infections for patients, staff and visitors.",
       "order": 2,
       "showInMenu": true,
       "published": true,
-      "content": "<p>Hand hygiene guidelines are strictly followed to reduce hospital-acquired infections.</p><ul><li>Alcohol-based sanitizer in every ward</li><li>Staff training &amp; audit</li><li>WHO 5 Moments of Hand Hygiene</li><li>Sanitizer points for visitors</li></ul>"
+      "content": "<p>Clean hands are the single most effective way to prevent the spread of infection in a hospital. Our infection control team promotes the World Health Organization (WHO) hand hygiene guidelines throughout the hospital, and compliance is regularly observed and audited.</p><h2>The WHO 5 Moments of Hand Hygiene</h2><ol><li>Before touching a patient.</li><li>Before a clean or aseptic procedure.</li><li>After exposure to body fluids.</li><li>After touching a patient.</li><li>After touching a patient's surroundings.</li></ol><h2>Facilities and Practice</h2><ul><li>Alcohol-based hand rub is available at entrances, in every ward and at the point of care.</li><li>Hand-washing stations with soap and running water are provided in clinical areas and public washrooms.</li><li>All clinical and support staff receive hand hygiene training at induction and at regular intervals.</li><li>Compliance is audited, and the results are shared with each department to drive improvement.</li></ul><h2>Guidance for Patients and Visitors</h2><ul><li>Sanitise your hands when you enter and when you leave the ward.</li><li>Rub hand sanitiser over all surfaces of your hands for 20 to 30 seconds until dry. When washing with soap and water, allow 40 to 60 seconds.</li><li>Wash with soap and water whenever your hands are visibly dirty.</li><li>Please avoid visiting if you have a fever, cough, diarrhoea or any other infectious illness.</li><li>Follow the instructions on isolation signs displayed outside patient rooms.</li></ul>"
     },
     {
       "group": "about",
       "slug": "quality-improvement-plan",
       "title": "Quality Improvement Plan",
-      "desc": "A plan to improve the quality of care through regular audits, feedback and data-driven improvement.",
+      "desc": "A structured, data-driven programme of audits, patient feedback and staff development to raise the standard of care continuously.",
       "order": 3,
       "showInMenu": true,
       "published": true,
-      "content": "<p>A plan to improve the quality of care through regular audits, feedback and data-driven improvement.</p><ul><li>Patient feedback review</li><li>Clinical audit</li><li>Staff capacity building</li><li>Quarterly quality report</li></ul>"
+      "content": "<p>Quality is not a single project but an ongoing commitment. Our Quality Improvement Plan sets clear goals for clinical care, patient experience and operational efficiency, and tracks progress through regular measurement and review.</p><h2>Key Components</h2><ul><li><strong>Patient feedback review:</strong> Comments, complaints and suggestions are collected through feedback forms, the website and the reception desk, then reviewed by management.</li><li><strong>Clinical audit:</strong> Clinical practice is compared against accepted standards, and gaps are corrected through action plans.</li><li><strong>Staff capacity building:</strong> Doctors, nurses and technologists take part in training, simulations and continuing professional development.</li><li><strong>Quarterly quality report:</strong> Key indicators are summarised every quarter and reviewed by hospital leadership.</li></ul><h2>Indicators We Monitor</h2><ul><li>Hospital-acquired infection rates and hand hygiene compliance.</li><li>Medication errors and near misses reported by staff.</li><li>Patient waiting times in the emergency department, OPD, laboratory and radiology.</li><li>Patient satisfaction and feedback trends.</li></ul><h2>Our Improvement Cycle</h2><ol><li><strong>Measure</strong> current performance using reliable data.</li><li><strong>Review</strong> the results with the teams involved to identify root causes.</li><li><strong>Act</strong> by introducing practical changes to processes, training or equipment.</li><li><strong>Re-measure</strong> to confirm that the change has produced a lasting improvement.</li></ol><h2>Your Feedback Matters</h2><p>Please share your experience through the feedback form on this website or at the reception desk. Your comments help us recognise what works well and what we must do better.</p>"
     },
     {
       "group": "services",
       "slug": "emergency",
       "title": "Emergency",
-      "desc": "A dedicated emergency department for trauma, cardiac and other critical conditions.",
+      "desc": "Round-the-clock emergency department for trauma, cardiac and other life-threatening conditions, with rapid triage and resuscitation facilities.",
       "order": 0,
       "showInMenu": true,
       "published": true,
-      "content": "<p>A dedicated emergency department for trauma, cardiac and other critical conditions.</p><ul><li>Trauma &amp; accident care</li><li>Cardiac emergency</li><li>Resuscitation facilities</li><li>Emergency hotline: +880 1608-100008</li></ul>"
+      "content": "<p>Our Emergency Department is open 24 hours a day, every day of the year. A dedicated team of emergency physicians, nurses and support staff is ready to assess, stabilise and treat patients of all ages, with fast access to laboratory, imaging, operation theatres and intensive care.</p><h2>Emergencies We Receive</h2><ul><li>Road traffic accidents, falls and other trauma.</li><li>Chest pain, suspected heart attack and other cardiac emergencies.</li><li>Stroke, seizures and sudden loss of consciousness.</li><li>Severe breathing difficulty and asthma attacks.</li><li>Acute abdominal pain, vomiting and severe dehydration.</li><li>Poisoning, snake bite and drug overdose.</li><li>Obstetric and paediatric emergencies.</li><li>Severe infections and high fever.</li></ul><h2>What to Expect</h2><ol><li><strong>Triage:</strong> A nurse assesses the urgency of your condition so that the most critical patients are treated first.</li><li><strong>Assessment and stabilisation:</strong> The emergency team examines the patient and starts life-saving treatment where needed.</li><li><strong>Investigations:</strong> Laboratory tests, ECG and imaging are arranged quickly to confirm the diagnosis.</li><li><strong>Definitive care:</strong> The patient is treated, admitted to a ward, ICU or CCU, taken to the operation theatre, or advised on safe discharge and follow-up.</li></ol><h2>Facilities</h2><ul><li>Resuscitation facilities for cardiac and respiratory emergencies.</li><li>Trauma and accident care with immediate surgical and orthopaedic support.</li><li>Direct access to ICU, NICU, CCU and HDU beds.</li><li>Ambulance service for rapid transfer to the hospital.</li></ul><h2>When to Seek Emergency Care</h2><p>Do not wait if you or someone near you has chest pain, difficulty breathing, heavy bleeding, sudden weakness or confusion, a serious injury or any condition that seems life-threatening. For immediate assistance, please call the hotline displayed at the top of this website or contact the reception desk.</p>"
     },
     {
       "group": "services",
       "slug": "ambulance-service",
       "title": "Ambulance Service",
-      "desc": "Ambulance service to bring patients to the hospital quickly in an emergency.",
+      "desc": "Basic and ICU-equipped ambulances for safe, rapid patient transport during emergencies, with easy online requests.",
       "order": 1,
       "showInMenu": true,
       "published": true,
-      "content": "<p>Ambulance service to bring patients to the hospital quickly in an emergency.</p><ul><li>Basic &amp; ICU ambulance</li><li>Online ambulance request</li><li>Call: +880 1608-100008</li></ul>"
+      "content": "<p>When every minute counts, our ambulance service helps patients reach the hospital quickly and safely. Trained drivers and paramedical staff are ready to respond, and the vehicles are maintained and equipped to support patients on the way.</p><h2>Types of Ambulance</h2><ul><li><strong>Basic ambulance:</strong> For patient transfers that do not require advanced life support, including hospital visits, discharge and inter-facility transfers.</li><li><strong>ICU ambulance:</strong> Equipped for critically ill patients who need oxygen, monitoring and continuous clinical supervision during transport.</li><li><strong>Freezer van:</strong> Dignified transport for the deceased, subject to availability.</li></ul><h2>How to Request an Ambulance</h2><ol><li>Use the <strong>Book An Ambulance</strong> option on this website, or call the emergency hotline shown at the top of the page.</li><li>Provide your name, a contact number, the pick-up address and the destination.</li><li>Describe the patient's condition briefly so that the right type of ambulance is dispatched.</li><li>Our team will confirm your request and keep you informed until the ambulance arrives.</li></ol><h2>Helpful Tips</h2><ul><li>Keep the patient's prescriptions, previous reports and identification ready for the journey.</li><li>Ask one family member to accompany the patient and keep their phone switched on.</li><li>Share clear landmarks and, if possible, send someone to guide the ambulance from the main road.</li></ul>"
     },
     {
       "group": "services",
       "slug": "nursing",
       "title": "Nursing",
-      "desc": "A trained nursing team takes care of the patient 24 hours a day.",
+      "desc": "A trained nursing team providing compassionate, round-the-clock bedside care across wards, ICU and neonatal units.",
       "order": 2,
       "showInMenu": true,
       "published": true,
-      "content": "<p>A trained nursing team takes care of the patient 24 hours a day.</p><ul><li>Ward nursing</li><li>ICU / NICU nursing</li><li>Patient education</li></ul>"
+      "content": "<p>Nurses are at the heart of patient care. Our qualified nursing team works around the clock to monitor patients, deliver treatment as prescribed, provide comfort and keep families informed.</p><h2>Our Nursing Care</h2><ul><li><strong>Ward nursing:</strong> Regular monitoring of vital signs, medication administration, wound care and help with daily activities.</li><li><strong>ICU and NICU nursing:</strong> Continuous observation of critically ill adults and newborns by nurses trained in critical care.</li><li><strong>Pre- and post-operative care:</strong> Preparation for surgery, recovery monitoring and pain management.</li><li><strong>Patient education:</strong> Clear guidance on medicines, diet, wound care, mobility and warning signs to watch for at home.</li><li><strong>Infection control:</strong> Strict hygiene, safe injection practice and correct handling of medical waste.</li></ul><h2>Our Standards</h2><p>Nursing staff follow written protocols for patient identification, medication safety, documentation and handover between shifts. Regular training keeps their skills current.</p><h2>Support for Families</h2><p>If you have any concern about a patient's comfort or condition, please speak with the nurse in charge of the ward. Nurses will explain the care plan and involve family members in discharge teaching.</p>"
     },
     {
       "group": "services",
       "slug": "lab",
       "title": "LAB",
-      "desc": "A modern pathology and diagnostic laboratory delivering accurate reports promptly.",
+      "desc": "Modern pathology and diagnostic laboratory delivering accurate, timely reports, with convenient home sample collection.",
       "order": 3,
       "showInMenu": true,
       "published": true,
-      "content": "<p>A modern pathology and diagnostic laboratory delivering accurate reports promptly.</p><ul><li>Haematology &amp; biochemistry</li><li>Microbiology</li><li>FNAC &amp; biopsy</li><li>Home sample collection</li></ul>"
+      "content": "<p>Accurate diagnosis begins with reliable laboratory testing. Our laboratory supports emergency, outpatient and inpatient services with trained technologists, calibrated equipment and strict quality control, so that clinicians can make decisions with confidence.</p><h2>Laboratory Services</h2><ul><li><strong>Haematology and biochemistry:</strong> Blood counts, blood sugar, kidney and liver function, lipid profile, electrolytes and many more routine and specialised tests.</li><li><strong>Microbiology:</strong> Culture and sensitivity testing to identify infections and guide the choice of antibiotics.</li><li><strong>Cytology and histopathology:</strong> FNAC, biopsy examination and PAP smear for the evaluation of lumps, tumours and cervical health.</li><li><strong>Urine and stool examination:</strong> Routine and microscopic analysis.</li></ul><h2>Quality and Reliability</h2><ul><li>Every sample is labelled and tracked from collection to reporting.</li><li>Equipment is calibrated regularly and internal quality control is performed on each run.</li><li>Critical results are communicated promptly to the treating doctor.</li></ul><h2>Home Sample Collection</h2><p>For your convenience, trained phlebotomists can collect samples at your home. Please call the hotline to arrange a visit, and follow any fasting instructions you receive. Reports can be collected from the hospital.</p><h2>Preparing for Your Test</h2><ul><li>Some tests, such as fasting blood sugar and lipid profile, require 8 to 12 hours of fasting. Water is usually permitted.</li><li>Tell the technologist about any medicines you take regularly.</li><li>Bring your doctor's prescription or test request with you.</li></ul>"
     },
     {
       "group": "services",
       "slug": "ipd",
       "title": "IPD",
-      "desc": "Comfortable cabins and wards for admitted patients.",
+      "desc": "Comfortable wards and cabins, together with ICU, NICU, CCU and HDU, for patients who need admission and continuous care.",
       "order": 4,
       "showInMenu": true,
       "published": true,
-      "content": "<p>Comfortable cabins and wards for admitted patients.</p><ul><li>General ward &amp; cabin</li><li>ICU, NICU, CCU, HDU</li><li>Attendant accommodation</li></ul>"
+      "content": "<p>Our inpatient department (IPD) provides a clean, quiet and supportive environment for patients who need hospital admission. Each patient is cared for by a consultant-led team supported by qualified nurses, with regular ward rounds and clear communication with the family.</p><h2>Accommodation</h2><ul><li><strong>General ward:</strong> Spacious, well-ventilated beds for patients who need routine inpatient care.</li><li><strong>Shared cabin:</strong> A semi-private room that offers more comfort and privacy.</li><li><strong>Single cabin:</strong> A private room with space for an attendant.</li></ul><h2>Critical Care Units</h2><ul><li><strong>ICU:</strong> Intensive care for seriously ill adults.</li><li><strong>NICU:</strong> Specialised care for premature and sick newborns.</li><li><strong>CCU:</strong> Coronary care for heart patients.</li><li><strong>HDU:</strong> High-dependency care for patients who need close monitoring but not full intensive care.</li></ul><h2>Your Stay</h2><ul><li>A doctor visits daily and nurses monitor you continuously.</li><li>Meals are planned by our dietitians to suit your condition.</li><li>Attendant accommodation, a prayer room and a cafeteria are available for families.</li><li>Visiting hours protect patients' rest and prevent infection. Please ask the ward nurse for the current timings.</li></ul><h2>Discharge</h2><p>Before you leave, your doctor will explain your diagnosis, medicines and follow-up plan, and you will receive a discharge summary together with your final bill. Please see the Admission section for more information.</p>"
     },
     {
       "group": "services",
       "slug": "opd",
       "title": "OPD",
-      "desc": "Consultations with visiting doctors and consultants across 20 OPD rooms.",
+      "desc": "Specialist consultations across 20 modern OPD rooms, with experienced consultants and visiting doctors from many specialties.",
       "order": 5,
       "showInMenu": true,
       "published": true,
-      "content": "<p>Consultations with visiting doctors and consultants across 20 OPD rooms.</p><ul><li>Specialist consultation</li><li>Online appointment</li><li>Follow-up visit</li></ul>"
+      "content": "<p>Our outpatient department (OPD) offers specialist consultation without the need for admission. With 20 consultation rooms and more than 16 specialties, you can see the right doctor, undergo tests and begin treatment in one place.</p><h2>Specialties Available</h2><ul><li>Obstetrics and Gynaecology, Paediatrics and Dental Unit</li><li>Internal Medicine, Endocrinology, Gastroenterology and Respiratory Medicine</li><li>Cardiology, Neuro Medicine, Nephrology and Urology</li><li>General Surgery, Orthopedic, ENT, Dermatology and Oncology</li></ul><h2>How to See a Doctor</h2><ol><li>Use <strong>Find Your Doctor</strong> to view each doctor's qualifications, schedule and fee.</li><li>Book an appointment online, or visit the reception desk.</li><li>Arrive about 15 minutes before your appointment for registration.</li><li>Consult your doctor, who may advise tests, medicines or a follow-up visit.</li></ol><h2>Please Bring</h2><ul><li>Your appointment confirmation or serial number.</li><li>Previous prescriptions, test reports and discharge summaries.</li><li>A national ID or other identification.</li></ul><h2>Follow-up Visits</h2><p>If your doctor asks you to return for a review, please keep to the advised date so that your progress can be assessed and your treatment adjusted when necessary.</p>"
     },
     {
       "group": "services",
       "slug": "vaccination",
       "title": "Vaccination",
-      "desc": "Preventive vaccines for children and adults.",
+      "desc": "Preventive immunisation for infants, children and adults, with accurate and complete vaccination records.",
       "order": 6,
       "showInMenu": true,
       "published": true,
-      "content": "<p>Preventive vaccines for children and adults.</p><ul><li>Child immunization</li><li>Adult vaccines</li><li>Vaccination card</li></ul>"
+      "content": "<p>Vaccination is one of the safest and most effective ways to protect health. Our vaccination service provides immunisation for children and adults under the supervision of trained medical staff, with careful record keeping so that every dose is tracked.</p><h2>Our Services</h2><ul><li><strong>Child immunisation:</strong> Routine childhood vaccines following the national immunisation schedule.</li><li><strong>Adult vaccines:</strong> Protection against diseases such as hepatitis B, tetanus and seasonal influenza, based on your age and health.</li><li><strong>Vaccination card:</strong> Every dose is entered on a card that you should keep safely and bring to each visit.</li></ul><h2>Before Vaccination</h2><ul><li>Bring your child's vaccination card and any previous records.</li><li>Tell the nurse or doctor about allergies, a recent illness, fever or any medicines being taken.</li><li>Inform us if the patient is pregnant or has a weakened immune system.</li></ul><h2>After Vaccination</h2><ul><li>Remain in the hospital for about 15 minutes so that staff can observe you.</li><li>Mild fever, soreness or swelling at the injection site is common and usually settles within a day or two.</li><li>Contact a doctor promptly if you notice a high fever, difficulty breathing or a severe reaction.</li></ul><p>The availability of specific vaccines may vary. Please confirm with the hospital before your visit.</p>"
     },
     {
       "group": "services",
       "slug": "pharmacy",
       "title": "Pharmacy",
-      "desc": "Essential medicines are available at the hospital pharmacy.",
+      "desc": "A hospital pharmacy supplying genuine, quality-assured medicines for outpatients and admitted patients.",
       "order": 7,
       "showInMenu": true,
       "published": true,
-      "content": "<p>Essential medicines are available at the hospital pharmacy.</p><ul><li>Genuine medicines</li><li>Prescription fulfilment</li><li>Inpatient medicine supply</li></ul>"
+      "content": "<p>Our hospital pharmacy makes it easy to collect your medicines on the same premises where you receive your care. Stock is sourced from licensed suppliers and stored under proper conditions, so that you can rely on the quality and authenticity of every product.</p><h2>What We Provide</h2><ul><li><strong>Genuine medicines:</strong> Only approved products from licensed manufacturers and distributors.</li><li><strong>Prescription fulfilment:</strong> Accurate dispensing of prescriptions written by our doctors.</li><li><strong>Inpatient supply:</strong> Timely delivery of prescribed medicines and consumables to admitted patients.</li><li><strong>Pharmacist guidance:</strong> Clear advice on dose, timing, storage and possible side effects.</li></ul><h2>Tips for Safe Medicine Use</h2><ul><li>Always check the name, strength and expiry date on the pack before you leave the counter.</li><li>Take medicines exactly as prescribed and complete the full course of antibiotics.</li><li>Do not change or stop a medicine, or substitute a brand, without consulting your doctor or pharmacist.</li><li>Store medicines in a cool, dry place and keep them out of the reach of children.</li></ul>"
     },
     {
       "group": "services",
       "slug": "food-and-beverage",
       "title": "Food & beverage",
-      "desc": "Nutritious and hygienic meals for patients (Dietary Service).",
+      "desc": "Nutritious, hygienic and dietitian-planned meals prepared to support every patient's recovery.",
       "order": 8,
       "showInMenu": true,
       "published": true,
-      "content": "<p>Nutritious and hygienic meals for patients (Dietary Service).</p><ul><li>Dietitian-planned menu</li><li>Hygienic kitchen</li><li>Special diet for patients</li></ul>"
+      "content": "<p>Good nutrition plays a major part in healing. Our dietary service prepares fresh, balanced meals for admitted patients in a hygienic kitchen, guided by qualified dietitians and the instructions of the treating doctor.</p><h2>What We Offer</h2><ul><li><strong>Dietitian-planned menu:</strong> Meals designed to meet nutritional needs at every stage of recovery.</li><li><strong>Hygienic kitchen:</strong> Food is prepared, stored and served following food safety practices, including regular cleaning and staff hygiene checks.</li><li><strong>Special diets:</strong> Meals tailored for conditions such as diabetes, heart disease, kidney disease and post-operative recovery, including soft and liquid diets.</li><li><strong>Cafeteria access:</strong> Attendants and visitors can purchase meals and refreshments.</li></ul><h2>Guidance for Families</h2><ul><li>Please consult the ward nurse or dietitian before bringing food from outside for a patient who is on a therapeutic diet.</li><li>Tell us about any food allergies or religious or cultural dietary needs when the patient is admitted.</li></ul>"
     },
     {
       "group": "services",
       "slug": "housekeeping-and-laundry",
       "title": "Housekeeping & Laundry",
-      "desc": "Housekeeping services that keep the hospital environment clean and infection-free.",
+      "desc": "Professional housekeeping, clinical laundry and waste management to keep the hospital clean, safe and infection-free.",
       "order": 9,
       "showInMenu": true,
       "published": true,
-      "content": "<p>Housekeeping services that keep the hospital environment clean and infection-free.</p><ul><li>Daily cleaning</li><li>Clinical laundry</li><li>Waste management</li></ul>"
+      "content": "<p>A clean environment is essential to patient safety. Our housekeeping and laundry teams work every day, in every area of the hospital, following infection control protocols to protect patients, visitors and staff.</p><h2>Our Services</h2><ul><li><strong>Daily cleaning:</strong> Wards, patient rooms, corridors, washrooms and public areas are cleaned and disinfected on a fixed schedule, and more often when needed.</li><li><strong>Clinical laundry:</strong> Linen is collected, sorted, washed and dried separately from other items, and soiled or infected linen is handled with extra care.</li><li><strong>Waste management:</strong> Medical and general waste is segregated at the source in colour-coded containers and disposed of safely.</li><li><strong>Pest and hygiene control:</strong> Regular inspections keep the premises free from pests and odours.</li></ul><h2>How You Can Help</h2><ul><li>Please use the dustbins provided and place used items in the correct container.</li><li>Keep the patient's area tidy so that cleaning staff can do their work effectively.</li><li>Tell the ward nurse if you notice any spill or area that needs cleaning.</li></ul>"
     },
     {
       "group": "services",
       "slug": "accommodation-for-attendants",
       "title": "Accommodation For Attendants",
-      "desc": "Accommodation arrangements for patients' attendants.",
+      "desc": "Comfortable waiting areas, a prayer room and cafeteria access for the families who stay with our patients.",
       "order": 10,
       "showInMenu": true,
       "published": true,
-      "content": "<p>Accommodation arrangements for patients' attendants.</p><ul><li>Comfortable waiting area</li><li>Prayer room</li><li>Cafeteria access</li></ul>"
+      "content": "<p>We understand that caring for a loved one in hospital can be tiring. Our facilities for attendants are designed to make long hours at the bedside more comfortable and less stressful.</p><h2>Facilities</h2><ul><li><strong>Comfortable waiting areas:</strong> Seating and shelter for families while patients are in consultation, tests or surgery.</li><li><strong>Prayer room:</strong> A quiet space for prayer and reflection.</li><li><strong>Cafeteria access:</strong> Meals, tea and refreshments are available on the premises.</li><li><strong>Attendant space in cabins:</strong> Single cabins provide room for an attendant to stay with the patient.</li></ul><h2>Guidelines</h2><ul><li>Only the number of attendants permitted by the ward may stay with a patient.</li><li>Please follow visiting hours and keep noise to a minimum to protect patients' rest.</li><li>For availability and arrangements, speak with the Admission Desk or the nurse in charge.</li></ul>"
     },
     {
       "group": "services",
       "slug": "birth-certificate",
       "title": "Birth Certificate",
-      "desc": "Assistance with birth certificates for babies born at the hospital.",
+      "desc": "Guidance and documentation support for registering the birth of babies born at the hospital.",
       "order": 11,
       "showInMenu": true,
       "published": true,
-      "content": "<p>Assistance with birth certificates for babies born at the hospital.</p><ul><li>Required documents list</li><li>Contact the Admission Desk</li><li>Hotline: 10622</li></ul>"
+      "content": "<p>A birth certificate is your child's first legal document and is required for school admission, a passport, a national ID and many other purposes. Our staff will help you prepare the hospital documents needed to register the birth of a baby delivered at Apollo Hospital.</p><h2>Documents You May Need</h2><ul><li>The hospital's delivery record or discharge summary for the baby.</li><li>The national ID cards or birth registration numbers of both parents.</li><li>Any additional documents requested by the local registration authority.</li></ul><h2>How to Proceed</h2><ol><li>Contact the Admission Desk before or soon after discharge.</li><li>Collect the hospital's birth documentation and check that the names and dates are correct.</li><li>Submit the documents to the relevant birth registration authority, as guided by our staff.</li><li>Keep the certificate and several copies in a safe place.</li></ol><p>Official birth certificates are issued by the competent government registration authority. The hospital supports families with the medical documentation. If you need help, please call the hotline shown on this website.</p>"
     },
     {
       "group": "services",
       "slug": "death-certificate",
       "title": "Death Certificate",
-      "desc": "The process for obtaining a death certificate when a death occurs at the hospital.",
+      "desc": "Compassionate guidance and documentation support for families following a death at the hospital.",
       "order": 12,
       "showInMenu": true,
       "published": true,
-      "content": "<p>The process for obtaining a death certificate when a death occurs at the hospital.</p><ul><li>Required documents list</li><li>Contact the Admission Desk</li><li>Hotline: 10622</li></ul>"
+      "content": "<p>We offer our deepest sympathy to families who lose a loved one. During this difficult time, our staff will explain the necessary formalities clearly and help you complete them with as little distress as possible.</p><h2>What the Hospital Provides</h2><ul><li>Medical documentation confirming the death and its cause, issued by the treating doctor.</li><li>Guidance on the documents needed for official registration.</li><li>Assistance with transport through our ambulance service, including a freezer van where available.</li></ul><h2>Documents You May Need</h2><ul><li>The patient's admission and treatment records.</li><li>The national ID or other identification of the deceased, if available.</li><li>The identification of the family member who is handling the formalities.</li></ul><h2>How to Proceed</h2><ol><li>Contact the Admission Desk and tell them you need documentation.</li><li>Collect the medical documents prepared by the hospital and check the details carefully.</li><li>Register the death with the relevant government authority. Our staff will explain the steps.</li></ol><p>A prayer room is available for families. Please speak to the nurse in charge or the reception desk at any time if you need support.</p>"
     },
     {
       "group": "admission",
       "slug": "bed-and-room-categories",
       "title": "Bed & Room Categories",
-      "desc": "General beds, cabins and VIP cabins to suit different budgets and needs.",
+      "desc": "General beds, shared and single cabins and critical care beds, to suit different clinical needs and budgets.",
       "order": 0,
       "showInMenu": true,
       "published": true,
-      "content": "<p>General beds, cabins and VIP cabins to suit different budgets and needs.</p><ul><li>General ward bed</li><li>Shared cabin</li><li>Single cabin</li><li>ICU / NICU / HDU</li></ul>"
+      "content": "<p>We offer a choice of accommodation so that patients can select a room that suits their medical needs, comfort and budget. Your doctor will advise on the level of care required, and the Admission Desk will help you choose from the available options.</p><h2>Room Categories</h2><ul><li><strong>General ward bed:</strong> An affordable option in a clean, well-ventilated ward, with nursing care and daily doctor visits.</li><li><strong>Shared cabin:</strong> A semi-private room for two or more patients, with more comfort and privacy than a general ward.</li><li><strong>Single cabin:</strong> A private room with an attached washroom and space for an attendant.</li><li><strong>ICU / NICU / HDU:</strong> Critical care beds for patients who need intensive treatment and continuous monitoring. These are allocated on medical advice.</li></ul><h2>Choosing a Room</h2><ul><li>Critical care beds are assigned according to clinical need and availability.</li><li>Room type and charges are confirmed at the Admission Desk before admission.</li><li>You may request a change of room, subject to availability.</li></ul><h2>Rates and Availability</h2><p>Charges vary by category and the services provided. For the latest rates and bed availability, please contact the Admission Desk or call the hotline.</p>"
     },
     {
       "group": "admission",
       "slug": "admission-desk",
       "title": "Admission Desk",
-      "desc": "Contact the Admission Desk to arrange an admission.",
+      "desc": "Your first point of contact for planned and emergency admissions, documentation and bed allocation.",
       "order": 1,
       "showInMenu": true,
       "published": true,
-      "content": "<p>Contact the Admission Desk to arrange an admission.</p><ul><li>Doctor's admission advice</li><li>NID / identity document</li><li>Admission form completion</li></ul>"
+      "content": "<p>The Admission Desk guides patients and families through the admission process, from registration and room selection to completing the required forms. Our staff will answer your questions about procedures, charges and accommodation.</p><h2>Documents to Bring</h2><ul><li>The doctor's admission advice or referral letter.</li><li>A National ID (NID) or other identity document of the patient and the attendant.</li><li>Previous prescriptions, test reports and medical records.</li><li>Any insurance or corporate letter, where applicable.</li></ul><h2>Admission Process</h2><ol><li>Consult a doctor, who will advise admission when it is needed.</li><li>Visit the Admission Desk with the doctor's advice and your documents.</li><li>Choose a room category, confirm the estimated charges and complete the admission form.</li><li>Make the initial payment as per hospital policy and move to the ward with a staff member.</li></ol><h2>Emergency Admission</h2><p>In an emergency, admission is available at any time and clinical care takes priority over paperwork. Formalities can be completed by a family member once the patient has been stabilised.</p><h2>Need Help?</h2><p>For immediate assistance, please call the hotline displayed at the top of this website or contact the reception desk.</p>"
     },
     {
       "group": "admission",
       "slug": "admission-time",
       "title": "Admission time",
-      "desc": "Call the hotline for information on admission and discharge times.",
+      "desc": "Information on admission and discharge timings, including round-the-clock emergency admission.",
       "order": 2,
       "showInMenu": true,
       "published": true,
-      "content": "<p>Call the hotline for information on admission and discharge times.</p><ul><li>Emergency admission: available 24/7</li><li>Hotline: 10622</li></ul>"
+      "content": "<p>Admission and discharge timings depend on the type of admission and on the clinical condition of the patient. This page gives you a general guide. For exact timings, please contact the hotline.</p><h2>Admission Timings</h2><ul><li><strong>Emergency admission:</strong> Available 24 hours a day, every day, through the Emergency Department.</li><li><strong>Planned admission:</strong> Arranged on a doctor's advice. Please contact the Admission Desk or hotline to confirm the date and time and to learn whether any preparation is required.</li></ul><h2>Discharge Process</h2><ol><li>The treating doctor decides when the patient is ready for discharge.</li><li>The nurse prepares the discharge summary, medicines and instructions.</li><li>The billing department prepares the final bill, and the family settles any outstanding amount.</li><li>The patient receives the discharge documents, medicines and follow-up appointment.</li></ol><h2>Tips for a Smooth Discharge</h2><ul><li>Ask the ward nurse about the expected discharge time a day in advance.</li><li>Arrange transport and a family member to help in good time.</li><li>Check that you have all reports, X-rays, prescriptions and your discharge summary before leaving.</li></ul>"
     },
     {
       "group": "admission",
       "slug": "privacy",
       "title": "Privacy",
-      "desc": "Patients' personal and medical information is kept strictly confidential.",
+      "desc": "How we protect the confidentiality of every patient's personal and medical information.",
       "order": 3,
       "showInMenu": true,
       "published": true,
-      "content": "<p>Patients' personal and medical information is kept strictly confidential.</p><ul><li>Confidential medical records</li><li>Patient consent</li><li>Visitor policy</li></ul>"
+      "content": "<p>Patients trust us with sensitive information, and we take that responsibility seriously. Every member of staff is expected to protect the confidentiality of patient information and to respect each person's dignity and personal space.</p><h2>Our Commitments</h2><ul><li><strong>Confidential medical records:</strong> Patient records are kept securely and may be accessed only by staff who need them for care.</li><li><strong>Patient consent:</strong> We obtain informed consent before procedures and before sharing information with anyone outside the treating team, except where the law requires otherwise.</li><li><strong>Respect for personal space:</strong> Examinations and treatment are carried out with proper privacy, with curtains or closed doors.</li></ul><h2>Visitor Policy</h2><ul><li>Visitors are allowed only during the permitted visiting hours and in the permitted numbers.</li><li>Please do not take photographs or videos of other patients or of clinical areas.</li><li>Visitors should follow staff instructions, particularly in critical care and isolation areas.</li></ul><h2>Your Rights</h2><p>You may ask for information about your own care and request a copy of your medical records through the hospital's administration. If you believe that your privacy has been compromised, please inform the nurse in charge or the hospital management.</p>"
     },
     {
       "group": "admission",
       "slug": "accreditation",
       "title": "Accreditation",
-      "desc": "Information on the hospital's licenses, accreditation and quality certifications.",
+      "desc": "Information about the hospital's licences, registrations and commitment to recognised quality standards.",
       "order": 4,
       "showInMenu": true,
       "published": true,
-      "content": "<p>Information on the hospital's licenses, accreditation and quality certifications.</p><ul><li>DGHS registration</li><li>Quality standards</li><li>Part of United Healthcare Services Ltd.</li></ul>"
+      "content": "<p>Apollo Hospital operates as a licensed healthcare facility and is committed to meeting recognised standards of safety and quality. As a sister concern of United Healthcare Services Ltd., we follow the group's governance and quality practices.</p><h2>Registration and Governance</h2><ul><li><strong>DGHS registration:</strong> The hospital is registered with the Directorate General of Health Services (DGHS), Bangladesh.</li><li><strong>Group membership:</strong> The hospital is part of United Healthcare Services Ltd.</li></ul><h2>Our Quality Commitments</h2><ul><li>We require our doctors, nurses and technologists to hold valid professional registration for their roles.</li><li>Clinical and safety protocols are reviewed regularly against accepted standards.</li><li>Infection control, patient safety and quality audits are carried out in every department.</li></ul><h2>Requesting Documents</h2><p>If you or your organisation need copies of registration or licence documents, please contact the hospital administration through the reception desk.</p>"
     },
     {
       "group": "admission",
       "slug": "billing-and-payment",
       "title": "Billing & Payment",
-      "desc": "Transparent billing, with payment by cash, card or mobile banking.",
+      "desc": "Transparent, itemised billing with cash, card and mobile financial service payment, plus corporate and insurance support.",
       "order": 5,
       "showInMenu": true,
       "published": true,
-      "content": "<p>Transparent billing, with payment by cash, card or mobile banking.</p><ul><li>Itemised bill</li><li>Cash / Card / MFS</li><li>Corporate &amp; insurance support</li></ul>"
+      "content": "<p>We believe that patients and families should understand what they are paying for. Our billing team provides clear estimates, itemised bills and a range of convenient ways to pay.</p><h2>Billing</h2><ul><li><strong>Itemised bill:</strong> Every bill lists the services, investigations, medicines and charges, so you can see exactly what has been provided.</li><li><strong>Estimates:</strong> On request, the Admission Desk can give an estimated cost based on the doctor's plan. The final amount depends on the actual treatment and length of stay.</li><li><strong>Interim billing:</strong> For longer admissions, interim bills help you keep track of the charges.</li></ul><h2>Payment Options</h2><ul><li>Cash</li><li>Debit and credit cards</li><li>Mobile financial services (MFS)</li></ul><h2>Corporate and Insurance Support</h2><p>We work with corporate clients and insurance providers. If you have a corporate or insurance arrangement, please tell the Admission Desk before admission and bring the relevant card or letter. Our team will explain the steps and the documents required.</p><h2>Billing Questions</h2><p>If you have any question about a charge, please speak with the billing counter before payment. We will review the bill with you and explain any item that is unclear.</p>"
     }
   ],
   "menu": [
